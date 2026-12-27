@@ -78,7 +78,7 @@
                     <div>
                         <label for="cv" class="field-label">PDF file</label>
                         <input id="cv" name="cv" type="file" accept="application/pdf,.pdf" required data-cv-preview="cv-preview"
-                               class="field file:mr-4 file:rounded-full file:border-0 file:bg-gold file:px-4 file:py-1.5 file:text-xs file:font-semibold file:text-ink @error('cv') border-danger @enderror"
+                               class="field file:mr-4 file:rounded-full file:border-0 file:bg-gold-fill file:px-4 file:py-1.5 file:text-xs file:font-semibold file:text-on-gold @error('cv') border-danger @enderror"
                                @error('cv') aria-invalid="true" aria-describedby="cv-error" @enderror>
                         @error('cv')<p id="cv-error" class="field-error">{{ $message }}</p>@enderror
                     </div>

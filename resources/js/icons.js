@@ -6,6 +6,8 @@
  */
 export {
     ArrowRight,
+    Sun,
+    Moon,
     ArrowUpRight,
     ArrowLeft,
     Menu,

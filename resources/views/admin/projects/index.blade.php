@@ -56,7 +56,7 @@
                         <form method="POST" action="{{ route('admin.projects.toggle', $project) }}">
                             @csrf @method('PATCH')
                             <input type="hidden" name="field" value="is_featured">
-                            <button type="submit" @class(['badge', 'border-gold/50 text-gold' => $project->is_featured, 'border-line text-silver/70' => ! $project->is_featured]) title="{{ $project->is_featured ? 'Remove from featured' : 'Mark as featured' }}">
+                            <button type="submit" @class(['badge', 'border-gold/50 text-gold' => $project->is_featured, 'border-line text-silver' => ! $project->is_featured]) title="{{ $project->is_featured ? 'Remove from featured' : 'Mark as featured' }}">
                                 <i data-lucide="star" class="size-3"></i> {{ $project->is_featured ? 'Featured' : 'Feature' }}
                             </button>
                         </form>

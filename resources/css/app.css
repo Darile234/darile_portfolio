@@ -3,6 +3,9 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/* Light mode: <html data-theme="light">. Use as light:… for the few things that differ (e.g. toggle icons). */
+@custom-variant light (&:where([data-theme=light], [data-theme=light] *));
+
 /*
 |--------------------------------------------------------------------------
 | DW Design System — "Dream Big. Build Better."
@@ -25,6 +28,10 @@
     --color-line: #262626;
     --color-gold-pale: #E9D58F;
 
+    /* Solid gold surfaces (buttons, pills, badges) and the text on them: identical in both modes. */
+    --color-gold-fill: #D4AF37;
+    --color-on-gold: #080808;
+
     /* Status colours (admin + forms) */
     --color-success: #4ADE80;
     --color-danger: #F87171;
@@ -46,6 +53,35 @@
     }
 }
 
+/*
+| Light mode: the same tokens, re-mapped. "ink" stays the page background and "white" the main
+| text colour, so every component switches without per-page changes. Gold text is deepened
+| for contrast on the cream background; gold surfaces keep the bright royal gold (gold-fill).
+*/
+:root {
+    color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --color-ink: #FAF7EF;
+    --color-ink-soft: #F3EEE2;
+    --color-charcoal: #FFFFFF;
+    --color-charcoal-light: #EFE9DA;
+    --color-line: #E2D9C3;
+    --color-white: #15130F;
+    --color-silver: #57534E;
+
+    --color-gold: #8A6A12;
+    --color-gold-muted: #6F550E;
+    --color-gold-pale: #5C460B;
+
+    --color-success: #15803D;
+    --color-danger: #B91C1C;
+    --color-warning: #B45309;
+}
+
 @layer base {
     html {
         scroll-behavior: smooth;
@@ -53,7 +89,7 @@
     }
 
     body {
-        @apply bg-ink font-sans text-white antialiased;
+        @apply bg-ink font-sans text-white antialiased transition-colors duration-300;
         text-rendering: optimizeLegibility;
     }
 
@@ -67,7 +103,7 @@
     }
 
     ::selection {
-        @apply bg-gold text-ink;
+        @apply bg-gold-fill text-on-gold;
     }
 
     :focus-visible {
@@ -149,7 +185,7 @@
 
     /* Buttons */
     .btn-gold {
-        @apply btn bg-gradient-to-b from-[#F1C94A] to-gold text-ink shadow-[0_8px_30px_-12px_rgba(212,175,55,0.7)] hover:-translate-y-0.5 hover:from-gold-pale hover:to-[#F1C94A] hover:shadow-[0_14px_40px_-12px_rgba(212,175,55,0.8)];
+        @apply btn bg-gradient-to-b from-[#F1C94A] to-gold-fill text-on-gold shadow-[0_8px_30px_-12px_rgba(212,175,55,0.7)] hover:-translate-y-0.5 hover:from-[#E9D58F] hover:to-[#F1C94A] hover:shadow-[0_14px_40px_-12px_rgba(212,175,55,0.8)];
     }
 
     .btn-outline {
@@ -183,7 +219,6 @@
     }
 
     .field {
-        color-scheme: dark; /* dark native date pickers, selects and scrollbars */
         @apply block w-full rounded-xl border border-line bg-ink-soft px-4 py-3 text-sm text-white placeholder:text-silver/50
                transition-colors duration-200 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold;
     }
@@ -218,7 +253,7 @@
 @layer components {
     .streak {
         @apply pointer-events-none absolute w-[3px] rotate-[32deg] rounded-full;
-        background: linear-gradient(180deg, transparent, var(--color-gold) 35%, #fff3c4 50%, var(--color-gold) 65%, transparent);
+        background: linear-gradient(180deg, transparent, var(--color-gold-fill) 35%, #fff3c4 50%, var(--color-gold-fill) 65%, transparent);
         box-shadow: 0 0 18px 2px rgba(212, 175, 55, 0.55), 0 0 60px 8px rgba(212, 175, 55, 0.2);
     }
 
@@ -247,6 +282,11 @@
         background:
             radial-gradient(ellipse 34% 55% at 57% 42%, transparent 70%, rgba(8, 8, 8, 0.3) 100%),
             linear-gradient(to bottom, rgba(8, 8, 8, 0.1), rgba(8, 8, 8, 0) 60%);
+    }
+
+    /* Light mode: the photo is already bright; only a faint cream veil at the edges. */
+    [data-theme="light"] .hero-photo-dim {
+        background: radial-gradient(ellipse 34% 55% at 57% 42%, transparent 75%, rgba(250, 247, 239, 0.25) 100%);
     }
 }
 

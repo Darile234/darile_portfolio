@@ -11,7 +11,7 @@
         <nav class="hidden items-center gap-0.5 lg:flex xl:gap-1" aria-label="Main">
             @foreach ($navItems as $item)
                 @php
-                    $linkClass = 'rounded-full px-3 py-2 text-sm font-medium xl:px-4 text-white transition-colors duration-300 hover:text-gold data-active:bg-gold data-active:text-ink data-active:hover:text-ink';
+                    $linkClass = 'rounded-full px-3 py-2 text-sm font-medium xl:px-4 text-white transition-colors duration-300 hover:text-gold data-active:bg-gold-fill data-active:text-on-gold data-active:hover:text-on-gold';
                 @endphp
                 @if (! empty($item['children']))
                     <div class="group relative" data-dropdown>
@@ -39,7 +39,8 @@
             @endforeach
         </nav>
 
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 sm:gap-3">
+            <x-theme-toggle />
             <a href="{{ route('cv.download') }}" class="btn-outline btn-sm hidden sm:inline-flex"><i data-lucide="download" class="size-4 text-gold"></i> <span class="lg:max-xl:hidden">Download</span> CV</a>
             <button type="button" data-menu-toggle class="rounded-full p-2 text-white transition hover:text-gold lg:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
                 <i data-lucide="menu" class="size-6"></i>

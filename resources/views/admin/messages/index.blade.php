@@ -25,11 +25,11 @@
                     <span @class(['mt-2 size-2 shrink-0 rounded-full', 'bg-gold' => ! $message->isRead(), 'bg-transparent' => $message->isRead()])><span class="sr-only">{{ $message->isRead() ? 'Read' : 'Unread' }}</span></span>
                     <div class="min-w-0 flex-1">
                         <div class="flex flex-wrap items-baseline justify-between gap-x-4">
-                            <p @class(['truncate', 'font-semibold text-white' => ! $message->isRead(), 'text-silver' => $message->isRead()])>{{ $message->name }} <span class="text-sm font-normal text-silver/70">&lt;{{ $message->email }}&gt;</span></p>
-                            <time class="text-xs text-silver/70" datetime="{{ $message->created_at->toIso8601String() }}">{{ $message->created_at->diffForHumans() }}</time>
+                            <p @class(['truncate', 'font-semibold text-white' => ! $message->isRead(), 'text-silver' => $message->isRead()])>{{ $message->name }} <span class="text-sm font-normal text-silver">&lt;{{ $message->email }}&gt;</span></p>
+                            <time class="text-xs text-silver" datetime="{{ $message->created_at->toIso8601String() }}">{{ $message->created_at->diffForHumans() }}</time>
                         </div>
                         <p @class(['truncate text-sm', 'text-white' => ! $message->isRead(), 'text-silver' => $message->isRead()])>{{ $message->subject }}</p>
-                        <p class="truncate text-sm text-silver/70">{{ Str::limit($message->message, 140) }}</p>
+                        <p class="truncate text-sm text-silver">{{ Str::limit($message->message, 140) }}</p>
                     </div>
                 </a>
             @endforeach

@@ -8,9 +8,9 @@
         <div class="container-dw">
             @if ($categories->count() > 1)
                 <nav class="mb-12 flex flex-wrap gap-3" aria-label="Filter projects by category">
-                    <a href="{{ route('projects.index') }}" @class(['btn-sm btn', 'bg-gold text-ink' => ! $active, 'border border-line text-silver hover:border-gold/50 hover:text-gold' => $active]) @if (! $active) aria-current="page" @endif>All</a>
+                    <a href="{{ route('projects.index') }}" @class(['btn-sm btn', 'bg-gold-fill text-on-gold' => ! $active, 'border border-line text-silver hover:border-gold/50 hover:text-gold' => $active]) @if (! $active) aria-current="page" @endif>All</a>
                     @foreach ($categories as $category)
-                        <a href="{{ route('projects.index', ['category' => $category]) }}" @class(['btn-sm btn', 'bg-gold text-ink' => $active === $category, 'border border-line text-silver hover:border-gold/50 hover:text-gold' => $active !== $category]) @if ($active === $category) aria-current="page" @endif>{{ $category }}</a>
+                        <a href="{{ route('projects.index', ['category' => $category]) }}" @class(['btn-sm btn', 'bg-gold-fill text-on-gold' => $active === $category, 'border border-line text-silver hover:border-gold/50 hover:text-gold' => $active !== $category]) @if ($active === $category) aria-current="page" @endif>{{ $category }}</a>
                     @endforeach
                 </nav>
             @endif

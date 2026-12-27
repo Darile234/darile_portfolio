@@ -147,6 +147,15 @@ class PublicPagesTest extends TestCase
             ->assertDontSee('data-disclosure=', false); // no extra biography, so "Learn More" is a plain link
     }
 
+    public function test_light_and_dark_mode_toggle_is_available(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('data-theme-toggle', false)
+            ->assertSee('aria-label="Switch to light mode"', false)
+            ->assertSee("localStorage.getItem('dw-theme')", false);
+    }
+
     public function test_header_projects_dropdown_lists_only_published_projects(): void
     {
         Project::create(['title' => 'Visible One', 'is_published' => true]);

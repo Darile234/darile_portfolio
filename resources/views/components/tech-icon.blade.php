@@ -3,6 +3,10 @@
 @php
     $svg = \App\Support\TechIcons::svg($name);
     $color = $colored ? \App\Support\TechIcons::color($name) : null;
+    // Logos whose brand colour is black are stored as white; follow the theme's text colour so they show in both modes.
+    if ($color && strtoupper($color) === '#FFFFFF') {
+        $color = 'var(--color-white)';
+    }
 @endphp
 
 @if ($svg)

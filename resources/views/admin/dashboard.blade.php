@@ -15,7 +15,7 @@
                 </span>
                 <div>
                     <p class="font-sans text-3xl leading-none font-semibold tabular-nums text-white">{{ $stat['value'] }}</p>
-                    <p class="mt-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-silver">{{ $stat['label'] }}@isset($stat['note'])<span class="normal-case tracking-normal text-silver/60"> · {{ $stat['note'] }}</span>@endisset</p>
+                    <p class="mt-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-silver">{{ $stat['label'] }}@isset($stat['note'])<span class="normal-case tracking-normal text-silver"> · {{ $stat['note'] }}</span>@endisset</p>
                 </div>
             </a>
         @endforeach
@@ -33,9 +33,9 @@
                         <span @class(['size-2 shrink-0 rounded-full', 'bg-gold' => ! $message->isRead(), 'bg-line' => $message->isRead()])></span>
                         <div class="min-w-0 flex-1">
                             <p @class(['truncate text-sm', 'font-semibold text-white' => ! $message->isRead(), 'text-silver' => $message->isRead()])>{{ $message->name }} — {{ $message->subject }}</p>
-                            <p class="truncate text-xs text-silver/70">{{ Str::limit($message->message, 90) }}</p>
+                            <p class="truncate text-xs text-silver">{{ Str::limit($message->message, 90) }}</p>
                         </div>
-                        <time class="shrink-0 text-xs text-silver/70">{{ $message->created_at->diffForHumans(short: true) }}</time>
+                        <time class="shrink-0 text-xs text-silver">{{ $message->created_at->diffForHumans(short: true) }}</time>
                     </a>
                 @empty
                     <p class="px-6 py-8 text-sm text-silver">No messages yet.</p>

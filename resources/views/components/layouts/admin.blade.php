@@ -6,14 +6,17 @@
     <meta name="robots" content="noindex, nofollow">
 </head>
 <body class="min-h-screen bg-ink">
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-gold focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-gold-fill focus:px-4 focus:py-2 focus:text-on-gold">Skip to content</a>
 
     {{-- Mobile top bar --}}
     <header class="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-ink/95 px-5 py-4 backdrop-blur lg:hidden">
         <a href="{{ route('admin.dashboard') }}"><x-logo :wordmark="false" size="size-9" /></a>
-        <button type="button" data-sidebar-toggle class="p-2 text-silver hover:text-gold" aria-controls="admin-sidebar" aria-expanded="false" aria-label="Open menu">
-            <i data-lucide="menu" class="size-6"></i>
-        </button>
+        <div class="flex items-center gap-2">
+            <x-theme-toggle />
+            <button type="button" data-sidebar-toggle class="p-2 text-silver hover:text-gold" aria-controls="admin-sidebar" aria-expanded="false" aria-label="Open menu">
+                <i data-lucide="menu" class="size-6"></i>
+            </button>
+        </div>
     </header>
 
     <div data-sidebar-backdrop class="fixed inset-0 z-30 hidden bg-black/70 lg:hidden"></div>
@@ -23,6 +26,7 @@
            class="fixed inset-y-0 left-0 z-40 flex w-72 -translate-x-full flex-col border-r border-line bg-charcoal/95 backdrop-blur max-lg:transition-transform max-lg:duration-300 max-lg:ease-(--ease-elegant) lg:translate-x-0">
         <div class="flex items-center justify-between border-b border-line px-6 py-6">
             <a href="{{ route('admin.dashboard') }}"><x-logo size="size-10" compact /></a>
+            <x-theme-toggle class="max-lg:hidden" />
             <button type="button" data-sidebar-close class="p-1 text-silver hover:text-gold lg:hidden" aria-label="Close menu">
                 <i data-lucide="x" class="size-5"></i>
             </button>
@@ -42,7 +46,7 @@
                         <i data-lucide="{{ $item['icon'] }}" class="size-[18px]"></i>
                         <span class="flex-1">{{ $item['label'] }}</span>
                         @if (($count = $adminBadges[$item['badge'] ?? ''] ?? 0) > 0)
-                            <span class="min-w-6 bg-gold px-1.5 py-0.5 text-center text-[0.65rem] font-bold text-ink">{{ $count }}</span>
+                            <span class="min-w-6 bg-gold-fill px-1.5 py-0.5 text-center text-[0.65rem] font-bold text-on-gold">{{ $count }}</span>
                         @endif
                     </a>
                 @endif

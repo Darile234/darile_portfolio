@@ -8,12 +8,12 @@
 
         @foreach ($elements as $element)
             @if (is_string($element))
-                <span class="px-2 text-silver/60">{{ $element }}</span>
+                <span class="px-2 text-silver">{{ $element }}</span>
             @endif
             @if (is_array($element))
                 @foreach ($element as $page => $url)
                     @if ($page == $paginator->currentPage())
-                        <span aria-current="page" class="flex size-11 items-center justify-center bg-gold text-sm font-semibold text-ink">{{ $page }}</span>
+                        <span aria-current="page" class="flex size-11 items-center justify-center bg-gold-fill text-sm font-semibold text-on-gold">{{ $page }}</span>
                     @else
                         <a href="{{ $url }}" class="flex size-11 items-center justify-center border border-line text-sm text-silver transition hover:border-gold hover:text-gold" aria-label="Page {{ $page }}">{{ $page }}</a>
                     @endif

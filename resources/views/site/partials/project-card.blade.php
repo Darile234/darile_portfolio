@@ -10,7 +10,7 @@
             </div>
         @endif
         @if ($project->is_featured)
-            <span class="absolute top-3 left-3 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-ink">Featured</span>
+            <span class="absolute top-3 left-3 rounded-full bg-gold-fill px-3 py-1 text-xs font-semibold text-on-gold">Featured</span>
         @endif
     </a>
 

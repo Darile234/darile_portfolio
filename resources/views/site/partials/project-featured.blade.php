@@ -9,7 +9,7 @@
                 <span class="font-display text-7xl font-bold text-gold/70">{{ Str::upper(Str::substr($project->title, 0, 1)) }}</span>
             </div>
         @endif
-        <span class="absolute top-3 left-3 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-ink">Featured</span>
+        <span class="absolute top-3 left-3 rounded-full bg-gold-fill px-3 py-1 text-xs font-semibold text-on-gold">Featured</span>
     </a>
 
     <div class="flex flex-col justify-center gap-4 p-6 sm:p-8">

@@ -63,7 +63,7 @@
                 </form>
             </div>
 
-            <p class="mt-8 text-center text-xs tracking-[0.2em] text-silver/60 uppercase">
+            <p class="mt-8 text-center text-xs tracking-[0.2em] text-silver uppercase">
                 <a href="{{ url('/') }}" class="inline-flex items-center gap-2 transition hover:text-gold"><i data-lucide="arrow-left" class="size-3.5"></i> Back to website</a>
             </p>
         </div>
