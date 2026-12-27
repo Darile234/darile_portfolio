@@ -42,9 +42,14 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('admin-login', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
 
         // Contact form: a few messages per IP, then a cool-down.
+        // Over the limit, visitors go back to the form with their text kept and an explanation.
+        $tooMany = fn (Request $request) => back()->withInput()->withErrors([
+            'message' => 'You have sent several messages in a short time. Please wait a few minutes and try again.',
+        ]);
+
         RateLimiter::for('contact', fn (Request $request) => [
-            Limit::perMinute(2)->by($request->ip()),
-            Limit::perHour(6)->by($request->ip()),
+            Limit::perMinute(2)->by($request->ip())->response($tooMany),
+            Limit::perHour(6)->by($request->ip())->response($tooMany),
         ]);
     }
 }

@@ -12,7 +12,7 @@
             <input id="q" name="q" value="{{ request('q') }}" placeholder="Search by title or category" class="field pl-11">
         </div>
         <label for="filter" class="sr-only">Filter</label>
-        <select id="filter" name="filter" class="field sm:w-48" onchange="this.form.submit()">
+        <select id="filter" name="filter" class="field sm:w-48" data-autosubmit>
             @foreach (['' => 'All projects', 'published' => 'Published', 'draft' => 'Drafts', 'featured' => 'Featured'] as $value => $label)
                 <option value="{{ $value }}" @selected($filter === $value || ($value === '' && ! $filter))>{{ $label }}</option>
             @endforeach

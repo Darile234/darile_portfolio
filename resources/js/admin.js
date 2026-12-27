@@ -63,3 +63,10 @@ export function initFileInputs() {
         });
     });
 }
+
+/** Submits the parent form when a [data-autosubmit] control changes (e.g. list filters). */
+export function initAutoSubmit() {
+    document.querySelectorAll('[data-autosubmit]').forEach((el) => {
+        el.addEventListener('change', () => el.form?.requestSubmit());
+    });
+}

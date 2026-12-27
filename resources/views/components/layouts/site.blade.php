@@ -8,7 +8,7 @@
     $siteTitle = $site['site_title'] ?? config('app.name');
     $fullTitle = $title ? $title.' — '.($site['owner_name'] ?? config('app.name')) : $siteTitle;
     $metaDescription = Str::limit(strip_tags($description ?? ($site['seo_description'] ?? '')), 160);
-    $ogImage = $image ?? (! empty($site['og_image']) ? Storage::disk('public')->url($site['og_image']) : asset('images/brand/dw-icon-512.png'));
+    $ogImage = $image ?? (! empty($site['og_image']) ? Storage::disk('public')->url($site['og_image']) : asset('images/brand/dw-og.png'));
     $favicon = ! empty($site['favicon']) ? Storage::disk('public')->url($site['favicon']) : null;
     $sameAs = $socials->pluck('url')->values()->all();
 @endphp
@@ -36,7 +36,7 @@
     <meta name="twitter:description" content="{{ $metaDescription }}">
     <meta name="twitter:image" content="{{ $ogImage }}">
 
-    <script type="application/ld+json">{!! json_encode(array_filter([
+    <script type="application/ld+json" nonce="{{ Vite::cspNonce() }}">{!! json_encode(array_filter([
         '@context' => 'https://schema.org',
         '@type' => 'Person',
         'name' => $site['owner_name'] ?? 'Darile Wilson',

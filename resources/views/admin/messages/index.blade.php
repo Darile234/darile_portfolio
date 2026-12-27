@@ -8,7 +8,7 @@
             <input id="q" name="q" value="{{ $search }}" maxlength="100" placeholder="Search name, email, subject or message" class="field pl-11">
         </div>
         <label for="filter" class="sr-only">Filter</label>
-        <select id="filter" name="filter" class="field sm:w-44" onchange="this.form.submit()">
+        <select id="filter" name="filter" class="field sm:w-44" data-autosubmit>
             <option value="" @selected(! $filter)>All messages</option>
             <option value="unread" @selected($filter === 'unread')>Unread</option>
             <option value="read" @selected($filter === 'read')>Read</option>

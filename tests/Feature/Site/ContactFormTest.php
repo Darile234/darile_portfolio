@@ -87,7 +87,10 @@ class ContactFormTest extends TestCase
     {
         $this->post('/contact', $this->validPayload());
         $this->post('/contact', $this->validPayload());
-        $this->post('/contact', $this->validPayload())->assertStatus(429);
+        $this->from('/contact')->post('/contact', $this->validPayload())
+            ->assertRedirect('/contact')
+            ->assertSessionHasErrors('message')
+            ->assertSessionHasInput('subject', 'Project enquiry');
 
         $this->assertDatabaseCount('contact_messages', 2);
     }
