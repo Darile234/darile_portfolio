@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\FlushesSiteContent;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Fillable(['platform', 'label', 'url', 'is_visible', 'sort_order'])]
 class SocialLink extends Model
 {
-    use HasFactory;
+    use FlushesSiteContent, HasFactory;
 
     /** Platforms with a dedicated icon in <x-brand-icon>. */
     public const PLATFORMS = [

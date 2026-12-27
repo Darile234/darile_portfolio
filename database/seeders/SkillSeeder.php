@@ -16,7 +16,7 @@ class SkillSeeder extends Seeder
     {
         $catalogue = [
             'Backend' => ['PHP' => 'php', 'Laravel' => 'laravel'],
-            'Frontend' => ['JavaScript' => 'javascript', 'HTML5' => 'html5', 'CSS3' => 'css3', 'Tailwind CSS' => 'tailwindcss', 'React' => 'react'],
+            'Frontend' => ['JavaScript' => 'javascript', 'HTML5' => 'html5', 'CSS3' => 'css', 'Tailwind CSS' => 'tailwindcss', 'React' => 'react'],
             'Database' => ['MySQL' => 'mysql'],
             'Tools & Workflow' => ['Git' => 'git', 'GitHub' => 'github', 'Linux' => 'linux'],
         ];

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\FlushesSiteContent;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -14,7 +15,7 @@ use Illuminate\Support\Facades\DB;
 #[Fillable(['original_name', 'path', 'size', 'is_active'])]
 class CvDocument extends Model
 {
-    use HasFactory;
+    use FlushesSiteContent, HasFactory;
 
     protected function casts(): array
     {

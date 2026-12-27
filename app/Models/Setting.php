@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\FlushesSiteContent;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
@@ -13,6 +14,8 @@ use Illuminate\Support\Facades\Cache;
 #[Fillable(['key', 'value'])]
 class Setting extends Model
 {
+    use FlushesSiteContent;
+
     private const CACHE_KEY = 'settings.all';
 
     protected static function booted(): void

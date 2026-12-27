@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\FlushesSiteContent;
 use App\Models\Concerns\HasSlug;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Fillable(['name', 'slug', 'description', 'sort_order'])]
 class SkillCategory extends Model
 {
-    use HasFactory, HasSlug;
+    use FlushesSiteContent, HasFactory, HasSlug;
 
     public function skills(): HasMany
     {

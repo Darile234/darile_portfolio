@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ProjectStatus;
+use App\Models\Concerns\FlushesSiteContent;
 use App\Models\Concerns\HasSlug;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -21,7 +22,7 @@ use Illuminate\Support\Facades\Storage;
 ])]
 class Project extends Model
 {
-    use HasFactory, HasSlug;
+    use FlushesSiteContent, HasFactory, HasSlug;
 
     protected string $slugSource = 'title';
 

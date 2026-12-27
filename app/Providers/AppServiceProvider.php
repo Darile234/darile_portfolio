@@ -3,9 +3,11 @@
 namespace App\Providers;
 
 use App\View\Composers\AdminLayoutComposer;
+use App\View\Composers\SiteLayoutComposer;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -26,9 +28,12 @@ class AppServiceProvider extends ServiceProvider
         // Admin password policy (used by admin:create and the password form).
         Password::defaults(fn () => Password::min(12)->letters()->mixedCase()->numbers()->symbols());
 
+        Paginator::defaultView('vendor.pagination.dw');
+
         $this->configureRateLimiting();
 
         View::composer('components.layouts.admin', AdminLayoutComposer::class);
+        View::composer(['components.layouts.site', 'site.*'], SiteLayoutComposer::class);
     }
 
     private function configureRateLimiting(): void

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ProficiencyLevel;
+use App\Models\Concerns\FlushesSiteContent;
 use App\Models\Concerns\HasSlug;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable(['skill_category_id', 'name', 'slug', 'level', 'description', 'icon', 'is_visible', 'sort_order'])]
 class Skill extends Model
 {
-    use HasFactory, HasSlug;
+    use FlushesSiteContent, HasFactory, HasSlug;
 
     protected function casts(): array
     {

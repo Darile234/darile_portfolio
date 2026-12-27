@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\FlushesSiteContent;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -12,7 +13,7 @@ use Illuminate\Support\Facades\Storage;
 #[Fillable(['project_id', 'path', 'alt', 'caption', 'width', 'height', 'sort_order'])]
 class ProjectImage extends Model
 {
-    use HasFactory;
+    use FlushesSiteContent, HasFactory;
 
     public function project(): BelongsTo
     {

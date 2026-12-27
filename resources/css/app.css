@@ -198,3 +198,44 @@
     opacity: 1;
     transform: none;
 }
+
+/* Long-form text rendered by <x-rich-text> */
+@layer components {
+    .prose-dw {
+        @apply space-y-5 text-base leading-relaxed text-silver sm:text-lg;
+    }
+
+    .prose-dw h2, .prose-dw h3 {
+        @apply pt-4 font-display text-white;
+    }
+
+    .prose-dw h2 { @apply text-3xl; }
+    .prose-dw h3 { @apply text-2xl; }
+
+    .prose-dw strong { @apply font-semibold text-white; }
+
+    .prose-dw a {
+        @apply text-gold underline decoration-gold/40 underline-offset-4 transition hover:decoration-gold;
+    }
+
+    .prose-dw ul { @apply space-y-2 pl-1; }
+
+    .prose-dw ul > li {
+        @apply relative pl-6;
+    }
+
+    .prose-dw ul > li::before {
+        content: '';
+        @apply absolute top-[0.7em] left-0 h-px w-3 bg-gold;
+    }
+
+    .prose-dw ol { @apply list-decimal space-y-2 pl-6 marker:text-gold; }
+
+    .prose-dw blockquote {
+        @apply border-l-2 border-gold pl-5 font-display text-2xl italic text-gold-pale;
+    }
+
+    .prose-dw code {
+        @apply bg-charcoal px-1.5 py-0.5 text-sm text-gold-pale;
+    }
+}
