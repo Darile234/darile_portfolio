@@ -28,3 +28,6 @@ Thumbs.db
 
 # Owner photo originals (processed copies live in storage/app/public)
 /photo-original.*
+
+# Local notes for the AI assistant (machine-specific, not published)
+/CLAUDE.md
