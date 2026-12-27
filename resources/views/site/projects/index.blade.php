@@ -23,6 +23,7 @@
                     <a href="{{ route('contact.create') }}" class="btn-outline mt-8">Contact me</a>
                 </div>
             @else
+                <h2 class="sr-only">All projects</h2>
                 <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
                     @foreach ($projects as $project)
                         <div class="reveal" style="transition-delay: {{ ($loop->index % 3) * 90 }}ms">@include('site.partials.project-card')</div>

@@ -10,12 +10,14 @@ export default defineConfig({
             refresh: true,
             // Fonts are downloaded at build time and self-hosted (no third-party requests from visitors).
             fonts: [
+                // Only the variants the site uses; just the ones on the first screen are preloaded.
                 bunny('Cormorant Garamond', {
                     weights: [500, 600, 700],
-                    styles: ['normal', 'italic'],
+                    preload: [{ weight: 700 }],
                 }),
                 bunny('Manrope', {
-                    weights: [300, 400, 500, 600, 700],
+                    weights: [400, 500, 600, 700],
+                    preload: [{ weight: 400 }, { weight: 500 }],
                 }),
             ],
         }),

@@ -19,7 +19,7 @@
             @if ($project->category)
                 <span class="text-gold">{{ $project->category }}</span>
             @endif
-            <span class="text-silver/70">{{ $project->status->label() }}</span>
+            <span class="text-silver">{{ $project->status->label() }}</span>
         </div>
 
         <h3 class="text-2xl font-semibold text-white transition group-hover:text-gold-pale">

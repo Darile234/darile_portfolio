@@ -1,4 +1,20 @@
 <x-layouts.site>
+    {{-- The hero photograph is the largest element on screen: let the browser fetch it before anything else. --}}
+    @if (! empty($site['profile_photo']))
+        <x-slot:head>
+            @php
+                $heroDisk = Storage::disk('public');
+                $heroSmall = \App\Services\ImageProcessor::smallPath($site['profile_photo']);
+                $heroWebp = Str::beforeLast($site['profile_photo'], '.').'.webp';
+            @endphp
+            @if ($heroDisk->exists($heroSmall) && $heroDisk->exists($heroWebp))
+                <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+                      imagesrcset="{{ $heroDisk->url($heroSmall) }} {{ \App\Services\ImageProcessor::SMALL_WIDTH }}w, {{ $heroDisk->url($heroWebp) }} {{ getimagesize($heroDisk->path($site['profile_photo']))[0] ?? 1254 }}w"
+                      imagesizes="(min-width: 1024px) 50vw, 100vw">
+            @endif
+        </x-slot:head>
+    @endif
+
     @php
         $owner = $site['owner_name'] ?? 'Darile Wilson';
         $firstName = Str::upper(Str::before($owner, ' '));
@@ -108,7 +124,7 @@
                                 <span class="flex size-11 shrink-0 items-center justify-center rounded-xl border border-gold/40 bg-gold/5 text-xl leading-none" aria-hidden="true">{{ $emoji }}</span>
                                 <span>
                                     <span class="block font-semibold text-white">{{ $label }}</span>
-                                    <span @class(['block text-sm', 'text-silver' => filled($value), 'text-silver/60 italic' => blank($value)])>{{ filled($value) ? $value : 'Being updated' }}</span>
+                                    <span @class(['block text-sm', 'text-silver' => filled($value), 'text-silver italic' => blank($value)])>{{ filled($value) ? $value : 'Being updated' }}</span>
                                 </span>
                             </li>
                         @endforeach
@@ -211,11 +227,11 @@
                                 <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
                                     <div>
                                         <h3 class="text-2xl font-semibold text-white">{{ $job->job_title }}</h3>
-                                        <p class="mt-1 text-silver">{{ $job->organization }}@if ($job->location)<span class="text-silver/60"> · {{ $job->location }}</span>@endif</p>
+                                        <p class="mt-1 text-silver">{{ $job->organization }}@if ($job->location)<span class="text-silver"> · {{ $job->location }}</span>@endif</p>
                                     </div>
                                     <div class="sm:text-right">
                                         <p class="text-sm font-semibold text-gold">{{ $job->period }}</p>
-                                        @if ($job->employment_type)<p class="mt-0.5 text-xs text-silver/70">{{ $job->employment_type }}</p>@endif
+                                        @if ($job->employment_type)<p class="mt-0.5 text-xs text-silver">{{ $job->employment_type }}</p>@endif
                                     </div>
                                 </div>
                                 @if ($job->description)<p class="mt-4 leading-relaxed text-silver">{{ $job->description }}</p>@endif

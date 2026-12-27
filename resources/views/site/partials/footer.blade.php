@@ -25,6 +25,6 @@
         </div>
     </div>
     @if (! empty($site['footer_text']) && Str::lower($site['footer_text']) !== Str::lower($motto))
-        <p class="border-t border-line py-4 text-center text-xs text-silver/70">{{ $site['footer_text'] }}</p>
+        <p class="border-t border-line py-4 text-center text-xs text-silver">{{ $site['footer_text'] }}</p>
     @endif
 </footer>
