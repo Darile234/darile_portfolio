@@ -1,7 +1,12 @@
 @php
     // Reply prepared in advance: works with Gmail in the browser, or with the computer's email app.
     $replySubject = Str::startsWith(Str::lower((string) $message->subject), 're:') ? $message->subject : 'Re: '.$message->subject;
-    $replyBody = 'Hi '.$message->name.",\n\n\n\n---\nOn ".$message->created_at->format('j M Y, H:i').', '.$message->name." wrote:\n> "
+    // Sign-off uses the name and title from Settings, so it stays in step with the website.
+    $signature = "Best regards,\n".implode("\n", array_filter([
+        \App\Models\Setting::get('owner_name', 'Darile Wilson'),
+        \App\Models\Setting::get('professional_title'),
+    ]));
+    $replyBody = 'Hi '.$message->name.",\n\n\n\n".$signature."\n\n---\nOn ".$message->created_at->format('j M Y, H:i').', '.$message->name." wrote:\n> "
         .str_replace("\n", "\n> ", Str::limit(str_replace("\r", '', (string) $message->message), 1200));
     $gmailUrl = 'https://mail.google.com/mail/?'.http_build_query(['view' => 'cm', 'fs' => 1, 'to' => $message->email, 'su' => $replySubject, 'body' => $replyBody], '', '&', PHP_QUERY_RFC3986);
     $mailtoUrl = 'mailto:'.str_replace('%40', '@', rawurlencode($message->email)).'?'.http_build_query(['subject' => $replySubject, 'body' => $replyBody], '', '&', PHP_QUERY_RFC3986);

@@ -109,6 +109,7 @@ class SiteManagementTest extends AdminTestCase
 
     public function test_message_reply_links_are_prefilled(): void
     {
+        Setting::put(['owner_name' => 'Darile Wilson', 'professional_title' => 'Software Engineer']);
         $m = ContactMessage::create(['name' => 'Ann', 'email' => 'ann@example.test', 'subject' => 'Job offer', 'message' => "Line one\nLine two"]);
 
         $this->get("/admin/messages/{$m->id}")
@@ -117,6 +118,7 @@ class SiteManagementTest extends AdminTestCase
             ->assertSee('target="_blank"', false)
             ->assertSee('href="mailto:ann@example.test?subject=Re%3A%20Job%20offer&amp;body=Hi%20Ann%2C', false)
             ->assertSee('%3E%20Line%20one%0A%3E%20Line%20two', false)
+            ->assertSee('Best%20regards%2C%0ADarile%20Wilson%0ASoftware%20Engineer%0A%0A---', false)
             ->assertSee('data-copy="ann@example.test"', false);
 
         // A subject that is already a reply is not prefixed twice.
