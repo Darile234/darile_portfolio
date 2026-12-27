@@ -1,5 +1,6 @@
 import { createIcons } from 'lucide';
 import * as icons from './icons';
+import { initSidebar, initPasswordToggles } from './admin';
 
 document.documentElement.classList.remove('no-js');
 
@@ -36,6 +37,8 @@ function initReveal() {
 document.addEventListener('DOMContentLoaded', () => {
     renderIcons();
     initReveal();
+    initSidebar();
+    initPasswordToggles(renderIcons);
 });
 
 window.DW = { renderIcons };
