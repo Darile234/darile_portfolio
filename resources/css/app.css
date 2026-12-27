@@ -61,6 +61,11 @@
         @apply font-display font-semibold tracking-tight;
     }
 
+    /* Cormorant defaults to old-style figures (1 looks like I, 0 like O): use lining numerals. */
+    h1, h2, h3, h4, .font-display {
+        font-variant-numeric: lining-nums;
+    }
+
     ::selection {
         @apply bg-gold text-ink;
     }
@@ -163,6 +168,7 @@
     }
 
     .field {
+        color-scheme: dark; /* dark native date pickers, selects and scrollbars */
         @apply block w-full rounded-none border border-line bg-ink-soft px-4 py-3 text-sm text-white placeholder:text-silver/50
                transition-colors duration-200 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold;
     }

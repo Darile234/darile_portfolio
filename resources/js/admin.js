@@ -41,3 +41,25 @@ export function initPasswordToggles(renderIcons) {
         });
     });
 }
+
+/** Asks for confirmation before submitting forms marked with data-confirm (e.g. deletions). */
+export function initConfirmations() {
+    document.querySelectorAll('form[data-confirm]').forEach((form) => {
+        form.addEventListener('submit', (e) => {
+            if (!window.confirm(form.dataset.confirm)) e.preventDefault();
+        });
+    });
+}
+
+/** Shows the chosen file name(s) in custom file inputs. */
+export function initFileInputs() {
+    document.querySelectorAll('[data-file-input]').forEach((input) => {
+        input.addEventListener('change', () => {
+            const label = input.closest('div')?.querySelector('[data-file-label]');
+            if (!label) return;
+            const files = [...input.files];
+            label.textContent = files.length === 0 ? 'Choose a file…'
+                : files.length === 1 ? files[0].name : `${files.length} files selected`;
+        });
+    });
+}

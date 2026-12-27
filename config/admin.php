@@ -21,5 +21,6 @@ return [
         ['label' => 'CV', 'icon' => 'file-text', 'route' => 'admin.cv.index', 'active' => 'admin.cv.*'],
         ['label' => 'Settings', 'icon' => 'settings', 'route' => 'admin.settings.edit', 'active' => 'admin.settings.*'],
         ['label' => 'Activity log', 'icon' => 'activity', 'route' => 'admin.activity.index', 'active' => 'admin.activity.*'],
+        ['label' => 'Account', 'icon' => 'lock', 'route' => 'admin.account.edit', 'active' => 'admin.account.*'],
     ],
 ];

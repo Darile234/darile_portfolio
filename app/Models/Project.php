@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\ProjectStatus;
 use App\Models\Concerns\FlushesSiteContent;
 use App\Models\Concerns\HasSlug;
+use App\Support\Media;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -46,6 +47,12 @@ class Project extends Model
             if ($project->is_published && ! $project->published_at) {
                 $project->published_at = now();
             }
+        });
+
+        // Remove the cover and every screenshot file when a project is deleted.
+        static::deleting(function (Project $project) {
+            Media::delete($project->cover_image);
+            $project->images()->get()->each->delete();
         });
     }
 

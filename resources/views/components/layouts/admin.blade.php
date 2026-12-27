@@ -20,7 +20,7 @@
 
     {{-- Sidebar --}}
     <aside id="admin-sidebar" data-sidebar
-           class="fixed inset-y-0 left-0 z-40 flex w-72 -translate-x-full flex-col border-r border-line bg-charcoal/95 backdrop-blur transition-transform duration-300 ease-(--ease-elegant) lg:translate-x-0">
+           class="fixed inset-y-0 left-0 z-40 flex w-72 -translate-x-full flex-col border-r border-line bg-charcoal/95 backdrop-blur max-lg:transition-transform max-lg:duration-300 max-lg:ease-(--ease-elegant) lg:translate-x-0">
         <div class="flex items-center justify-between border-b border-line px-6 py-6">
             <a href="{{ route('admin.dashboard') }}"><x-logo size="size-10" compact /></a>
             <button type="button" data-sidebar-close class="p-1 text-silver hover:text-gold lg:hidden" aria-label="Close menu">
