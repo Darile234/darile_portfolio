@@ -22,7 +22,10 @@ class SecurityHeaders
 
         $headers = $response->headers;
         $headers->set('X-Content-Type-Options', 'nosniff');
-        $headers->set('X-Frame-Options', 'DENY');
+        // Framing is denied everywhere, except responses that explicitly allow same-origin embedding (admin CV preview).
+        if ($headers->get('X-Frame-Options') !== 'SAMEORIGIN') {
+            $headers->set('X-Frame-Options', 'DENY');
+        }
         $headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()');
         $headers->set('Cross-Origin-Opener-Policy', 'same-origin');
@@ -55,6 +58,7 @@ class SecurityHeaders
             "font-src 'self' data:{$dev}",
             "connect-src 'self'{$dev}{$devWs}",
             "object-src 'none'",
+            "frame-src 'self' blob:", // admin CV preview (stored file, or the PDF picked before uploading)
             "base-uri 'self'",
             "form-action 'self'",
             "frame-ancestors 'none'",

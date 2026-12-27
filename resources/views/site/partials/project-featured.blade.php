@@ -2,8 +2,8 @@
 <article class="group relative grid overflow-hidden rounded-2xl border border-gold/70 bg-ink-soft/90 shadow-[0_30px_80px_-40px_rgba(212,175,55,0.45)] backdrop-blur-sm transition duration-500 hover:border-gold md:grid-cols-[0.95fr_1.05fr]">
     <a href="{{ route('projects.show', $project) }}" class="relative block aspect-[16/10] overflow-hidden bg-charcoal md:aspect-auto md:min-h-64" tabindex="-1" aria-hidden="true">
         @if ($project->cover_url)
-            <img src="{{ $project->cover_url }}" alt="" loading="lazy" decoding="async" width="800" height="500"
-                 class="size-full object-cover transition duration-700 ease-(--ease-elegant) object-left-top group-hover:scale-105 md:absolute md:inset-0">
+            <x-picture :path="$project->cover_image" sizes="(min-width: 768px) 420px, 100vw" class="block size-full md:absolute md:inset-0"
+                       img-class="size-full object-cover object-left-top transition duration-700 ease-(--ease-elegant) group-hover:scale-105" />
         @else
             <div class="flex size-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,rgba(212,175,55,0.18),transparent_60%)] md:absolute md:inset-0">
                 <span class="font-display text-7xl font-bold text-gold/70">{{ Str::upper(Str::substr($project->title, 0, 1)) }}</span>

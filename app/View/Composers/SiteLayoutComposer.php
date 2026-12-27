@@ -25,7 +25,7 @@ class SiteLayoutComposer
     }
 
     /**
-     * Section links only appear when that section has published content.
+     * Every section is always listed; sections without published content show a short "being updated" note.
      *
      * "spy" is the home-page section id that highlights the item while it is on screen.
      *
@@ -42,11 +42,11 @@ class SiteLayoutComposer
 
         $items = [
             ['label' => 'Home', 'href' => $onHome ? '#home' : route('home'), 'spy' => 'home', 'show' => true, 'active' => $onHome],
-            ['label' => 'About', 'href' => $anchor('about'), 'spy' => 'about', 'show' => $sections['about']],
-            ['label' => 'Skills', 'href' => $anchor('skills'), 'spy' => 'skills', 'show' => $sections['skills']],
-            ['label' => 'Projects', 'href' => route('projects.index'), 'spy' => 'projects', 'show' => $sections['projects'], 'active' => request()->routeIs('projects.*'), 'children' => $children],
-            ['label' => 'Experience', 'href' => $anchor('experience'), 'spy' => 'experience', 'show' => $sections['experience']],
-            ['label' => 'Education', 'href' => $anchor('education'), 'spy' => 'education', 'show' => $sections['education']],
+            ['label' => 'About', 'href' => $anchor('about'), 'spy' => 'about', 'show' => true],
+            ['label' => 'Skills', 'href' => $anchor('skills'), 'spy' => 'skills', 'show' => true],
+            ['label' => 'Projects', 'href' => route('projects.index'), 'spy' => 'projects', 'show' => true, 'active' => request()->routeIs('projects.*'), 'children' => $children],
+            ['label' => 'Experience', 'href' => $anchor('experience'), 'spy' => 'experience', 'show' => true],
+            ['label' => 'Education', 'href' => $anchor('education'), 'spy' => 'education', 'show' => true],
             ['label' => 'Contact', 'href' => route('contact.create'), 'spy' => 'contact', 'show' => true, 'active' => request()->routeIs('contact.*')],
         ];
 

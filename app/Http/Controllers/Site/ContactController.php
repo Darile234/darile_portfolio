@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Site;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Site\ContactRequest;
 use App\Models\ContactMessage;
+use App\Support\SafeUrl;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
@@ -19,7 +20,7 @@ class ContactController extends Controller
     public function store(ContactRequest $request): RedirectResponse
     {
         $success = 'Thank you — your message has been sent. I will get back to you as soon as possible.';
-        $redirect = redirect()->to(url()->previous(route('contact.create')).'#contact');
+        $redirect = redirect()->to(Str::before(SafeUrl::previous(route('contact.create')), '#').'#contact');
 
         // Bots get the same response as humans, but nothing is stored.
         if ($request->isSpam()) {

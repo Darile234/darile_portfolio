@@ -35,7 +35,7 @@
         @if ($project->cover_url)
             <div class="container-dw -mb-px pt-14">
                 <figure class="reveal overflow-hidden rounded-2xl border border-line bg-charcoal p-2 sm:p-3">
-                    <img src="{{ $project->cover_url }}" alt="{{ $project->cover_alt ?: 'Screenshot of '.$project->title }}" width="1600" height="1000" class="w-full rounded-xl" fetchpriority="high">
+                    <x-picture :path="$project->cover_image" :alt="$project->cover_alt ?: 'Screenshot of '.$project->title" sizes="(min-width: 1280px) 1200px, 100vw" priority img-class="h-auto w-full rounded-xl" />
                 </figure>
             </div>
         @endif
@@ -70,10 +70,9 @@
                             <div class="grid gap-4 sm:grid-cols-2" data-gallery>
                                 @foreach ($project->images as $image)
                                     <figure class="group">
-                                        <a href="{{ $image->url }}" data-gallery-item data-caption="{{ $image->caption }}" class="block overflow-hidden border border-line bg-charcoal">
-                                            <img src="{{ $image->url }}" alt="{{ $image->alt ?: 'Screenshot '.$loop->iteration.' of '.$project->title }}" loading="lazy" decoding="async"
-                                                 @if ($image->width) width="{{ $image->width }}" height="{{ $image->height }}" @endif
-                                                 class="aspect-[16/10] w-full object-cover transition duration-700 ease-(--ease-elegant) group-hover:scale-105">
+                                        <a href="{{ $image->url }}" data-gallery-item data-caption="{{ $image->caption }}" class="block overflow-hidden rounded-xl border border-line bg-charcoal">
+                                            <x-picture :path="$image->path" :alt="$image->alt ?: 'Screenshot '.$loop->iteration.' of '.$project->title" sizes="(min-width: 640px) 45vw, 100vw"
+                                                       img-class="aspect-[16/10] w-full object-cover transition duration-700 ease-(--ease-elegant) group-hover:scale-105" />
                                         </a>
                                         @if ($image->caption)<figcaption class="mt-2 text-sm text-silver">{{ $image->caption }}</figcaption>@endif
                                     </figure>

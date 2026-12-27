@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Site;
 
+use App\Support\SafeUrl;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Crypt;
@@ -61,5 +62,11 @@ class ContactRequest extends FormRequest
     public static function token(): string
     {
         return Crypt::encryptString((string) now()->timestamp);
+    }
+
+    /** Validation errors return to the page the form was on, never to another site named in the Referer header. */
+    protected function getRedirectUrl(): string
+    {
+        return SafeUrl::previous(route('contact.create'));
     }
 }

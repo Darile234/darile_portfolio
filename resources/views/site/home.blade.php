@@ -63,9 +63,73 @@
         </div>
     </section>
 
+    {{-- ============================== ABOUT ============================== --}}
+    @php
+            // Quick facts are always listed; one not filled in yet shows a neutral "being updated" note.
+            $facts = [
+                ['🎓', 'Education', $site['about_fact_education'] ?? null],
+                ['💼', 'Experience', $site['about_fact_experience'] ?? null],
+                ['🎯', 'Career Goal', $site['about_fact_goal'] ?? null],
+            ];
+            $more = array_filter([
+                ['about_background', 'Background', 'briefcase'],
+                ['about_interests', 'Interests', 'sparkles'],
+                ['about_objectives', 'Career objectives', 'award'],
+            ], fn ($item) => filled($site[$item[0]] ?? null));
+        @endphp
+        <section id="about" class="relative scroll-mt-16 border-b border-gold/20 bg-gradient-to-b from-ink to-ink-soft py-14 sm:py-16">
+            <div class="container-dw">
+                <div class="grid items-center gap-10 lg:grid-cols-[260px_minmax(0,1fr)_auto_minmax(0,320px)]">
+                    <div class="reveal">@include('site.partials.portrait', ['variant' => 'about'])</div>
+
+                    <div class="reveal">
+                        <h2 class="section-title">About <span class="text-gold">Me</span></h2>
+                        @if (filled($site['about_intro'] ?? null))
+                            <x-rich-text :text="$site['about_intro']" class="mt-3 !text-base text-white/85 sm:!text-lg" />
+                        @else
+                            <p class="mt-3 text-base text-silver sm:text-lg">My full introduction is being updated. In the meantime, feel free to get in touch.</p>
+                        @endif
+                        @if ($more)
+                            <button type="button" class="btn-outline btn-sm mt-6" data-disclosure="about-more" aria-expanded="false" aria-controls="about-more">
+                                <span data-disclosure-label>Learn More</span> <i data-lucide="arrow-right" class="size-4"></i>
+                            </button>
+                        @else
+                            {{-- No longer biography yet: continue to the experience section. --}}
+                            <a href="#experience" class="btn-outline btn-sm mt-6">Learn More <i data-lucide="arrow-right" class="size-4"></i></a>
+                        @endif
+                    </div>
+
+                    {{-- Small gold divider: vertical on desktop, horizontal on smaller screens --}}
+                    <span aria-hidden="true" class="block h-px w-24 rounded-full bg-gradient-to-r from-gold to-gold/0 lg:h-40 lg:w-0.5 lg:bg-gradient-to-b lg:from-gold/0 lg:via-gold lg:to-gold/0"></span>
+
+                    <ul class="reveal space-y-6" aria-label="Quick facts">
+                        @foreach ($facts as [$emoji, $label, $value])
+                            <li class="flex items-start gap-4">
+                                <span class="flex size-11 shrink-0 items-center justify-center rounded-xl border border-gold/40 bg-gold/5 text-xl leading-none" aria-hidden="true">{{ $emoji }}</span>
+                                <span>
+                                    <span class="block font-semibold text-white">{{ $label }}</span>
+                                    <span @class(['block text-sm', 'text-silver' => filled($value), 'text-silver/60 italic' => blank($value)])>{{ filled($value) ? $value : 'Being updated' }}</span>
+                                </span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+
+                @if ($more)
+                    <div id="about-more" hidden class="mt-10 grid gap-6 md:grid-cols-2">
+                        @foreach ($more as [$key, $label, $icon])
+                            <div @class(['card p-7', 'md:col-span-2' => $loop->last && $loop->count % 2 === 1])>
+                                <p class="mb-4 flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-gold uppercase"><i data-lucide="{{ $icon }}" class="size-4"></i>{{ $label }}</p>
+                                <x-rich-text :text="$site[$key]" class="!text-base" />
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+        </section>
+
     {{-- ============================== SKILLS ============================== --}}
-    @if ($skillGroups->isNotEmpty())
-        @php $allSkills = $skillGroups->flatMap(fn ($group) => $group['skills']); @endphp
+    @php $allSkills = $skillGroups->flatMap(fn ($group) => $group['skills']); @endphp
         <section id="skills" class="relative scroll-mt-16 border-b border-gold/20 bg-gradient-to-b from-ink-soft to-ink py-14 sm:py-16">
             <div class="container-dw">
                 @include('site.partials.section-heading', [
@@ -74,6 +138,7 @@
                     'class' => 'mb-8',
                 ])
 
+                @if ($allSkills->isNotEmpty())
                 <ul class="reveal flex flex-wrap gap-x-3 gap-y-5 sm:gap-x-5">
                     @foreach ($allSkills as $skill)
                         <li class="group flex w-[72px] flex-col items-center gap-2 text-center sm:w-[84px]" @if ($skill->description) title="{{ $skill->description }}" @endif>
@@ -87,13 +152,14 @@
                         </li>
                     @endforeach
                 </ul>
+                @else
+                    @include('site.partials.section-empty', ['icon' => 'code', 'message' => 'My technical skills are being updated.'])
+                @endif
             </div>
         </section>
-    @endif
 
     {{-- ============================== PROJECTS ============================== --}}
-    @if ($projects->isNotEmpty())
-        @php
+    @php
             $featured = $projects->where('is_featured', true)->take(2);
             $others = $projects->diff($featured);
         @endphp
@@ -124,77 +190,19 @@
                         @endforeach
                     </div>
                 @endif
-            </div>
-        </section>
-    @endif
 
-    {{-- ============================== ABOUT ============================== --}}
-    @if ($sections['about'])
-        @php
-            $facts = array_filter([
-                ['graduation-cap', 'Education', $site['about_fact_education'] ?? null],
-                ['briefcase', 'Experience', $site['about_fact_experience'] ?? null],
-                ['target', 'Career Goal', $site['about_fact_goal'] ?? null],
-            ], fn ($fact) => filled($fact[2]));
-            $more = array_filter([
-                ['about_background', 'Background', 'briefcase'],
-                ['about_interests', 'Interests', 'sparkles'],
-                ['about_objectives', 'Career objectives', 'award'],
-            ], fn ($item) => filled($site[$item[0]] ?? null));
-        @endphp
-        <section id="about" class="relative scroll-mt-16 border-b border-gold/20 bg-gradient-to-b from-ink to-ink-soft py-14 sm:py-16">
-            <div class="container-dw">
-                <div @class(['grid items-center gap-10', 'lg:grid-cols-[260px_minmax(0,1fr)]' => ! $facts, 'lg:grid-cols-[260px_minmax(0,1fr)_auto_minmax(0,320px)]' => $facts])>
-                    <div class="reveal">@include('site.partials.portrait', ['variant' => 'about'])</div>
-
-                    <div class="reveal">
-                        <h2 class="section-title">About <span class="text-gold">Me</span></h2>
-                        <x-rich-text :text="$site['about_intro'] ?? null" class="mt-3 !text-base text-white/85 sm:!text-lg" />
-                        @if ($more)
-                            <button type="button" class="btn-outline btn-sm mt-6" data-disclosure="about-more" aria-expanded="false" aria-controls="about-more">
-                                <span data-disclosure-label>Learn More</span> <i data-lucide="arrow-right" class="size-4"></i>
-                            </button>
-                        @elseif ($sections['cv'])
-                            <a href="{{ route('cv.download') }}" class="btn-outline btn-sm mt-6"><i data-lucide="download" class="size-4"></i> Download my CV</a>
-                        @endif
-                    </div>
-
-                    @if ($facts)
-                        <span aria-hidden="true" class="hidden h-40 w-0.5 rounded-full bg-gradient-to-b from-transparent via-gold to-transparent lg:block"></span>
-                        <ul class="reveal space-y-6 border-t border-line pt-8 lg:border-0 lg:pt-0">
-                            @foreach ($facts as [$icon, $label, $value])
-                                <li class="flex items-start gap-4">
-                                    <i data-lucide="{{ $icon }}" class="mt-0.5 size-7 shrink-0 text-gold"></i>
-                                    <span>
-                                        <span class="block font-semibold text-white">{{ $label }}</span>
-                                        <span class="block text-sm text-silver">{{ $value }}</span>
-                                    </span>
-                                </li>
-                            @endforeach
-                        </ul>
-                    @endif
-                </div>
-
-                @if ($more)
-                    <div id="about-more" hidden class="mt-10 grid gap-6 md:grid-cols-2">
-                        @foreach ($more as [$key, $label, $icon])
-                            <div @class(['card p-7', 'md:col-span-2' => $loop->last && $loop->count % 2 === 1])>
-                                <p class="mb-4 flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-gold uppercase"><i data-lucide="{{ $icon }}" class="size-4"></i>{{ $label }}</p>
-                                <x-rich-text :text="$site[$key]" class="!text-base" />
-                            </div>
-                        @endforeach
-                    </div>
+                @if ($projects->isEmpty())
+                    @include('site.partials.section-empty', ['icon' => 'folder-kanban', 'message' => 'Project case studies are being prepared and will appear here soon.'])
                 @endif
             </div>
         </section>
-    @endif
 
     {{-- ============================== EXPERIENCE ============================== --}}
-    @if ($experiences->isNotEmpty())
         <section id="experience" class="section relative scroll-mt-16 border-b border-line">
             <div class="container-dw">
                 @include('site.partials.section-heading', ['title' => 'Work <span class="text-gold">Experience</span>', 'intro' => 'Where I have worked and what I contributed'])
 
+                @if ($experiences->isNotEmpty())
                 <ol class="relative ml-2 space-y-6 border-l border-gold/30 pl-8 md:ml-3">
                     @foreach ($experiences as $job)
                         <li class="reveal relative">
@@ -232,16 +240,18 @@
                         </li>
                     @endforeach
                 </ol>
+                @else
+                    @include('site.partials.section-empty', ['icon' => 'briefcase', 'message' => 'Professional experience details are being updated.'])
+                @endif
             </div>
         </section>
-    @endif
 
     {{-- ============================== EDUCATION ============================== --}}
-    @if ($education->isNotEmpty())
         <section id="education" class="section relative scroll-mt-16 border-b border-line bg-ink-soft">
             <div class="container-dw">
                 @include('site.partials.section-heading', ['title' => 'My <span class="text-gold">Education</span>', 'intro' => 'Academic background and qualifications'])
 
+                @if ($education->isNotEmpty())
                 <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     @foreach ($education as $entry)
                         <article class="card card-hover reveal flex flex-col p-7">
@@ -257,9 +267,11 @@
                         </article>
                     @endforeach
                 </div>
+                @else
+                    @include('site.partials.section-empty', ['icon' => 'graduation-cap', 'message' => 'Education details are being updated.'])
+                @endif
             </div>
         </section>
-    @endif
 
     {{-- ============================== CV BAND ============================== --}}
     @if ($sections['cv'])

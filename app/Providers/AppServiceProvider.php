@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Support\SafeUrl;
 use App\View\Composers\AdminLayoutComposer;
 use App\View\Composers\SiteLayoutComposer;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -43,7 +44,7 @@ class AppServiceProvider extends ServiceProvider
 
         // Contact form: a few messages per IP, then a cool-down.
         // Over the limit, visitors go back to the form with their text kept and an explanation.
-        $tooMany = fn (Request $request) => back()->withInput()->withErrors([
+        $tooMany = fn (Request $request) => redirect()->to(SafeUrl::previous(route('contact.create')))->withInput()->withErrors([
             'message' => 'You have sent several messages in a short time. Please wait a few minutes and try again.',
         ]);
 

@@ -2,8 +2,8 @@
 <article class="card card-hover group flex h-full flex-col overflow-hidden">
     <a href="{{ route('projects.show', $project) }}" class="relative block aspect-[16/10] overflow-hidden border-b border-line bg-ink-soft" tabindex="-1" aria-hidden="true">
         @if ($project->cover_url)
-            <img src="{{ $project->cover_url }}" alt="" loading="lazy" decoding="async" width="800" height="500"
-                 class="size-full object-cover transition duration-700 ease-(--ease-elegant) group-hover:scale-105">
+            <x-picture :path="$project->cover_image" sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class="block size-full"
+                       img-class="size-full object-cover transition duration-700 ease-(--ease-elegant) group-hover:scale-105" />
         @else
             <div class="flex size-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,rgba(212,175,55,0.16),transparent_55%)]">
                 <span class="font-display text-6xl text-gold/70">{{ Str::upper(Str::substr($project->title, 0, 1)) }}</span>

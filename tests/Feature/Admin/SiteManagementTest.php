@@ -140,7 +140,7 @@ class SiteManagementTest extends AdminTestCase
 
         $this->delete("/admin/cv/{$second->id}");
         Storage::disk('local')->assertMissing($second->path);
-        $this->get('/cv')->assertNotFound();
+        $this->get('/cv')->assertRedirect(route('contact.create', ['subject' => 'CV request']));
     }
 
     public function test_fake_pdfs_are_rejected(): void
@@ -179,5 +179,32 @@ class SiteManagementTest extends AdminTestCase
             ->assertSee('Upload your profile photograph')
             ->assertSee('0 of 7 complete')
             ->assertSee('Unread one');
+    }
+
+    public function test_cv_can_be_replaced_and_previewed_inline_by_the_admin_only(): void
+    {
+        $pdf = fn (string $name) => UploadedFile::fake()->createWithContent($name, "%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF");
+
+        $this->post('/admin/cv', ['cv' => $pdf('old.pdf'), 'activate' => '1']);
+        $old = CvDocument::firstOrFail();
+
+        $this->get('/admin/cv')->assertOk()->assertSee('CV Management')->assertSee('Current CV')->assertSee('old.pdf')
+            ->assertSee('<iframe src="'.route('admin.cv.show', $old), false);
+
+        $this->post('/admin/cv', ['cv' => $pdf('new.pdf'), 'activate' => '1', 'replace_previous' => '1'])
+            ->assertRedirect(route('admin.cv.index'))->assertSessionHas('success');
+
+        $this->assertModelMissing($old);
+        Storage::disk('local')->assertMissing($old->path);
+        $this->assertSame('new.pdf', CvDocument::current()->original_name);
+
+        // The stored PDF may be framed by this site only; every other page still refuses framing.
+        $this->get(route('admin.cv.show', CvDocument::current()))
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
+            ->assertHeader('Content-Security-Policy', "frame-ancestors 'self'");
+        $this->get('/admin/cv')->assertHeader('X-Frame-Options', 'DENY');
+
+        auth()->logout();
+        $this->get(route('admin.cv.show', CvDocument::current()))->assertRedirect(route('admin.login'));
     }
 }

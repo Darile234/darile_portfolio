@@ -33,11 +33,18 @@ class PublicPagesTest extends TestCase
             ->assertSee('name="description"', false)
             ->assertSee('og:title', false)
             ->assertSee('application/ld+json', false)
-            // Seeded drafts must not leak.
+            // Seeded drafts and hidden entries must not leak…
             ->assertDontSee('Kids Luxury Cars')
-            ->assertDontSee('id="skills"', false)
-            ->assertDontSee('id="education"', false)
-            ->assertDontSee('id="about"', false);
+            ->assertDontSee('PHP</span>', false)
+            ->assertDontSee('HND')
+            // …but every menu section exists, with a "being updated" note, so no link is dead.
+            ->assertSee('id="about"', false)
+            ->assertSee('id="experience"', false)
+            ->assertSee('id="education"', false)
+            ->assertSee('Education details are being updated.')
+            ->assertSee('href="#about"', false)
+            ->assertSee('href="#experience"', false)
+            ->assertSee(route('cv.download'), false);
     }
 
     public function test_published_content_appears_and_navigation_follows_it(): void
@@ -102,7 +109,9 @@ class PublicPagesTest extends TestCase
 
     public function test_cv_download(): void
     {
-        $this->get('/cv')->assertNotFound();
+        // No CV yet: the button still works and leads to the contact form.
+        $this->get('/cv')->assertRedirect(route('contact.create', ['subject' => 'CV request']));
+        $this->followingRedirects()->get('/cv')->assertSee('My latest CV is being updated')->assertSee('value="CV request"', false);
 
         Storage::fake('local');
         Storage::disk('local')->put('cv/test.pdf', '%PDF-1.4 test');
@@ -119,7 +128,7 @@ class PublicPagesTest extends TestCase
         $this->assertSame(1, $cv->fresh()->download_count);
     }
 
-    public function test_headline_highlights_are_escaped_and_quick_facts_show_only_when_filled(): void
+    public function test_headline_highlights_are_escaped_and_quick_facts_are_always_listed(): void
     {
         Setting::put([
             'hero_headline' => '*Building* <b>safe</b> things.',
@@ -132,8 +141,10 @@ class PublicPagesTest extends TestCase
             ->assertSee('<span class="text-gold">Building</span>', false)
             ->assertDontSee('<b>safe</b>', false)
             ->assertSee('HND in Computer Science')
-            ->assertDontSee('Career Goal')
-            ->assertDontSee('data-disclosure=', false); // no extra biography, so no "Learn More" toggle
+            ->assertSee('Career Goal') // not filled in yet: listed with a "Being updated" note
+            ->assertSee('Being updated')
+            ->assertSee('Learn More')
+            ->assertDontSee('data-disclosure=', false); // no extra biography, so "Learn More" is a plain link
     }
 
     public function test_header_projects_dropdown_lists_only_published_projects(): void

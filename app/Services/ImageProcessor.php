@@ -9,10 +9,13 @@ use RuntimeException;
 
 /**
  * Re-encodes uploaded images with GD: fixes phone rotation, resizes, strips metadata
- * (and anything hidden inside the file) and writes an optimised original plus a WebP copy.
+ * (and anything hidden inside the file) and writes an optimised original, a WebP copy and,
+ * for large images, a smaller WebP ("-800.webp") that phones download instead.
  */
 class ImageProcessor
 {
+    public const SMALL_WIDTH = 800;
+
     /**
      * @param  int  $maxWidth  longest allowed width in pixels
      * @param  int  $maxHeight  longest allowed height in pixels
@@ -54,9 +57,51 @@ class ImageProcessor
 
         $disk->put("{$name}.{$extension}", $this->encode($canvas, $extension, $quality));
         $disk->put("{$name}.webp", $this->encode($canvas, 'webp', $quality));
+        $this->writeSmall($canvas, $name, $quality);
         imagedestroy($canvas);
 
         return ['path' => "{$name}.{$extension}", 'width' => $width, 'height' => $height];
+    }
+
+    /**
+     * Creates the small WebP version of an image already on the public disk (used to backfill older uploads).
+     * Returns false when the image is too small to need one or cannot be read.
+     */
+    public function makeSmallVariant(string $path, int $quality = 82): bool
+    {
+        $disk = Storage::disk('public');
+        if (! $disk->exists($path)) {
+            return false;
+        }
+
+        $image = $this->load($disk->path($path));
+        $made = $this->writeSmall($image, Str::beforeLast($path, '.'), $quality);
+        imagedestroy($image);
+
+        return $made;
+    }
+
+    public static function smallPath(string $path): string
+    {
+        return Str::beforeLast($path, '.').'-'.self::SMALL_WIDTH.'.webp';
+    }
+
+    private function writeSmall($image, string $name, int $quality): bool
+    {
+        $w = imagesx($image);
+        if ($w <= self::SMALL_WIDTH * 1.2) {
+            return false;
+        }
+
+        $h = max(1, (int) round(imagesy($image) * self::SMALL_WIDTH / $w));
+        $small = imagecreatetruecolor(self::SMALL_WIDTH, $h);
+        imagealphablending($small, false);
+        imagesavealpha($small, true);
+        imagecopyresampled($small, $image, 0, 0, 0, 0, self::SMALL_WIDTH, $h, $w, imagesy($image));
+        Storage::disk('public')->put($name.'-'.self::SMALL_WIDTH.'.webp', $this->encode($small, 'webp', $quality));
+        imagedestroy($small);
+
+        return true;
     }
 
     /** @return \GdImage */

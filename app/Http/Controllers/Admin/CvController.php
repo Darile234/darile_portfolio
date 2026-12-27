@@ -29,6 +29,7 @@ class CvController extends Controller
         $request->validate([
             'cv' => ['required', Uploads::pdf(10240)],
             'activate' => ['boolean'],
+            'replace_previous' => ['boolean'],
         ]);
 
         $file = $request->file('cv');
@@ -46,13 +47,27 @@ class CvController extends Controller
 
         $cv = CvDocument::create(['original_name' => $original, 'path' => $path, 'size' => $file->getSize()]);
 
-        if ($request->boolean('activate', true) || ! CvDocument::active()->exists()) {
+        $previous = CvDocument::current();
+        $replaced = null;
+
+        if ($request->boolean('activate', true) || ! $previous) {
             $cv->activate();
+
+            // "Replace": the CV it supersedes is deleted, file included.
+            if ($previous && $request->boolean('replace_previous')) {
+                Storage::disk('local')->delete($previous->path);
+                $replaced = $previous->original_name;
+                $previous->delete();
+            }
         }
 
-        Activity::record('uploaded', "Uploaded CV \"{$original}\"", $cv);
+        Activity::record('uploaded', $replaced ? "Replaced CV \"{$replaced}\" with \"{$original}\"" : "Uploaded CV \"{$original}\"", $cv);
 
-        return back()->with('success', $cv->is_active ? 'CV uploaded and now downloadable from your website.' : 'CV uploaded.');
+        return redirect()->route('admin.cv.index')->with('success', match (true) {
+            $replaced !== null => "CV replaced: \"{$original}\" is now downloadable and the previous file was deleted.",
+            $cv->is_active => 'CV uploaded and now downloadable from your website.',
+            default => 'CV uploaded (kept as an inactive version).',
+        });
     }
 
     public function activate(CvDocument $cv): RedirectResponse
@@ -71,6 +86,9 @@ class CvController extends Controller
         return Storage::disk('local')->response($cv->path, $cv->original_name, [
             'Content-Type' => 'application/pdf',
             'X-Content-Type-Options' => 'nosniff',
+            // May be embedded by the admin CV page itself, never by another site.
+            'X-Frame-Options' => 'SAMEORIGIN',
+            'Content-Security-Policy' => "frame-ancestors 'self'",
         ]);
     }
 

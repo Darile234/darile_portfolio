@@ -1,5 +1,5 @@
 <header data-site-header class="fixed inset-x-0 top-0 z-50 border-b border-gold/40 bg-ink/80 backdrop-blur-md transition-colors duration-500">
-    <div class="container-dw flex h-[72px] items-center justify-between gap-6">
+    <div class="container-dw flex h-[72px] items-center justify-between gap-4 xl:gap-6">
         <a href="{{ route('home') }}" class="shrink-0" aria-label="Darile Wilson — home">
             @if (! empty($site['logo']))
                 <img src="{{ Storage::disk('public')->url($site['logo']) }}" alt="Darile Wilson" class="h-10 w-auto">
@@ -8,10 +8,10 @@
             @endif
         </a>
 
-        <nav class="hidden items-center gap-1 lg:flex" aria-label="Main">
+        <nav class="hidden items-center gap-0.5 lg:flex xl:gap-1" aria-label="Main">
             @foreach ($navItems as $item)
                 @php
-                    $linkClass = 'rounded-full px-4 py-2 text-sm font-medium text-white transition-colors duration-300 hover:text-gold data-active:bg-gold data-active:text-ink data-active:hover:text-ink';
+                    $linkClass = 'rounded-full px-3 py-2 text-sm font-medium xl:px-4 text-white transition-colors duration-300 hover:text-gold data-active:bg-gold data-active:text-ink data-active:hover:text-ink';
                 @endphp
                 @if (! empty($item['children']))
                     <div class="group relative" data-dropdown>
@@ -40,9 +40,7 @@
         </nav>
 
         <div class="flex items-center gap-3">
-            @if ($sections['cv'])
-                <a href="{{ route('cv.download') }}" class="btn-outline btn-sm hidden sm:inline-flex"><i data-lucide="download" class="size-4 text-gold"></i> Download CV</a>
-            @endif
+            <a href="{{ route('cv.download') }}" class="btn-outline btn-sm hidden sm:inline-flex"><i data-lucide="download" class="size-4 text-gold"></i> <span class="lg:max-xl:hidden">Download</span> CV</a>
             <button type="button" data-menu-toggle class="rounded-full p-2 text-white transition hover:text-gold lg:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
                 <i data-lucide="menu" class="size-6"></i>
             </button>
@@ -58,9 +56,7 @@
                     {{ $item['label'] }} <i data-lucide="arrow-up-right" class="size-4 text-gold"></i>
                 </a>
             @endforeach
-            @if ($sections['cv'])
-                <a href="{{ route('cv.download') }}" class="btn-gold mt-6"><i data-lucide="download" class="size-4"></i> Download CV</a>
-            @endif
+            <a href="{{ route('cv.download') }}" class="btn-gold mt-6"><i data-lucide="download" class="size-4"></i> Download CV</a>
         </nav>
     </div>
 </header>

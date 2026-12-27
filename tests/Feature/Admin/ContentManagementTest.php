@@ -84,7 +84,7 @@ class ContentManagementTest extends AdminTestCase
 
         $this->post('/admin/education', ['qualification' => 'HND', 'field_of_study' => 'Computer Science', 'is_visible' => '0'])->assertRedirect('/admin/education');
         $entry = Education::firstOrFail();
-        $this->get('/')->assertDontSee('id="education"', false);
+        $this->get('/')->assertSee('Education details are being updated.')->assertDontSee('Computer Science');
 
         $this->put("/admin/education/{$entry->id}", ['qualification' => 'HND', 'field_of_study' => 'Computer Science', 'institution' => 'Test Institute', 'start_date' => '2020-09-01', 'end_date' => '2022-07-01', 'is_visible' => '1'])
             ->assertSessionHasNoErrors();

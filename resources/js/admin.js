@@ -70,3 +70,32 @@ export function initAutoSubmit() {
         el.addEventListener('change', () => el.form?.requestSubmit());
     });
 }
+
+/** CV upload: shows the selected PDF in an inline preview before it is uploaded. */
+export function initCvPreview() {
+    document.querySelectorAll('[data-cv-preview]').forEach((input) => {
+        const panel = document.getElementById(input.dataset.cvPreview);
+        if (!panel) return;
+        const frame = panel.querySelector('iframe');
+        const name = panel.querySelector('[data-cv-preview-name]');
+        const error = panel.querySelector('[data-cv-preview-error]');
+        let url = null;
+
+        input.addEventListener('change', () => {
+            if (url) URL.revokeObjectURL(url);
+            url = null;
+            const file = input.files?.[0];
+            panel.hidden = !file;
+            if (!file) return;
+
+            const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+            name.textContent = `— ${file.name}`;
+            error.hidden = isPdf;
+            frame.hidden = !isPdf;
+            if (isPdf) {
+                url = URL.createObjectURL(file);
+                frame.src = url;
+            }
+        });
+    });
+}

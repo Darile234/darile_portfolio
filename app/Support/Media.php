@@ -2,11 +2,12 @@
 
 namespace App\Support;
 
+use App\Services\ImageProcessor;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
- * Helpers for files on the public disk created by ImageProcessor (original + .webp sibling).
+ * Helpers for files on the public disk created by ImageProcessor (original + .webp sibling + small .webp).
  */
 class Media
 {
@@ -17,7 +18,7 @@ class Media
         }
 
         $disk = Storage::disk('public');
-        $disk->delete([$path, Str::beforeLast($path, '.').'.webp']);
+        $disk->delete([$path, Str::beforeLast($path, '.').'.webp', ImageProcessor::smallPath($path)]);
     }
 
     public static function url(?string $path): ?string

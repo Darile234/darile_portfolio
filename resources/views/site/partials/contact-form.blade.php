@@ -5,6 +5,13 @@
     </div>
 @endif
 
+@if (session('contact_info'))
+    <div class="mb-8 flex items-start gap-3 rounded-xl border border-gold/40 bg-gold/5 px-5 py-4 text-sm text-gold-pale" role="status">
+        <i data-lucide="info" class="mt-0.5 size-5 shrink-0 text-gold"></i>
+        <span>{{ session('contact_info') }}</span>
+    </div>
+@endif
+
 @if ($errors->any())
     <div class="mb-8 flex items-start gap-3 border border-danger/30 bg-danger/5 px-5 py-4 text-sm text-danger" role="alert">
         <i data-lucide="alert-circle" class="mt-0.5 size-5 shrink-0"></i>
@@ -37,7 +44,7 @@
 
     <div>
         <label for="contact-subject" class="field-label">Subject <span class="text-gold" aria-hidden="true">*</span></label>
-        <input id="contact-subject" name="subject" type="text" value="{{ old('subject') }}" required maxlength="180"
+        <input id="contact-subject" name="subject" type="text" value="{{ old('subject', Str::limit((string) request()->query('subject', ''), 180, '')) }}" required maxlength="180"
                class="field @error('subject') border-danger @enderror"
                @error('subject') aria-invalid="true" aria-describedby="contact-subject-error" @enderror>
         @error('subject')<p id="contact-subject-error" class="field-error">{{ $message }}</p>@enderror
