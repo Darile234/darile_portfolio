@@ -1,0 +1,200 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/*
+|--------------------------------------------------------------------------
+| DW Design System — "Dream Big. Build Better."
+|--------------------------------------------------------------------------
+| Official palette and typography. Use these tokens everywhere
+| (e.g. bg-ink, text-gold, border-gold/20, font-display).
+*/
+@theme {
+    /* Official palette */
+    --color-ink: #080808;          /* Deep Black  */
+    --color-charcoal: #171717;     /* Charcoal    */
+    --color-gold: #D4AF37;         /* Royal Gold  */
+    --color-gold-muted: #B8963E;   /* Muted Gold  */
+    --color-silver: #A3A3A3;       /* Silver Grey */
+    --color-white: #FFFFFF;        /* Pure White  */
+
+    /* Supporting shades derived from the palette */
+    --color-ink-soft: #0F0F0F;
+    --color-charcoal-light: #1F1F1F;
+    --color-line: #262626;
+    --color-gold-pale: #E9D58F;
+
+    /* Status colours (admin + forms) */
+    --color-success: #4ADE80;
+    --color-danger: #F87171;
+    --color-warning: #FBBF24;
+
+    /* Typography */
+    --font-display: 'Cormorant Garamond', ui-serif, Georgia, 'Times New Roman', serif;
+    --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    --tracking-eyebrow: 0.32em;
+
+    /* Motion */
+    --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
+    --animate-fade-up: fade-up 0.9s var(--ease-elegant) both;
+
+    @keyframes fade-up {
+        from { opacity: 0; transform: translateY(18px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        @apply bg-ink font-sans text-white antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-display font-semibold tracking-tight;
+    }
+
+    ::selection {
+        @apply bg-gold text-ink;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-gold;
+    }
+
+    [x-cloak] { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+/* Base building blocks (utilities so they can be composed with @apply) */
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-none px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.18em] transition-all duration-300 ease-(--ease-elegant) disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility badge {
+    @apply inline-flex items-center gap-1.5 border px-2.5 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em];
+}
+
+@layer components {
+    /* Layout */
+    .container-dw {
+        @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+    }
+
+    .section {
+        @apply py-20 sm:py-24 lg:py-32;
+    }
+
+    /* Typography helpers */
+    .eyebrow {
+        @apply inline-flex items-center gap-3 text-xs font-semibold uppercase text-gold;
+        letter-spacing: var(--tracking-eyebrow);
+    }
+
+    .eyebrow::before {
+        content: '';
+        @apply h-px w-8 bg-gold;
+    }
+
+    .section-title {
+        @apply font-display text-4xl leading-tight text-white sm:text-5xl lg:text-6xl;
+    }
+
+    .text-gold-gradient {
+        background: linear-gradient(100deg, var(--color-gold-pale) 0%, var(--color-gold) 45%, var(--color-gold-muted) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .gold-rule {
+        @apply h-px w-full;
+        background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-gold) 45%, transparent), transparent);
+    }
+
+    /* Buttons */
+    .btn-gold {
+        @apply btn bg-gold text-ink hover:bg-gold-pale hover:shadow-[0_10px_40px_-10px_rgba(212,175,55,0.55)];
+    }
+
+    .btn-outline {
+        @apply btn border border-gold/60 text-gold hover:border-gold hover:bg-gold/10;
+    }
+
+    .btn-ghost {
+        @apply btn px-4 text-silver hover:text-gold;
+    }
+
+    .btn-danger {
+        @apply btn border border-danger/50 text-danger hover:bg-danger/10;
+    }
+
+    .btn-sm {
+        @apply px-4 py-2 text-xs tracking-[0.14em];
+    }
+
+    /* Cards */
+    .card {
+        @apply border border-line bg-charcoal/60 transition-all duration-500 ease-(--ease-elegant);
+    }
+
+    .card-hover {
+        @apply hover:-translate-y-1 hover:border-gold/40 hover:shadow-[0_24px_60px_-30px_rgba(212,175,55,0.35)];
+    }
+
+    /* Forms */
+    .field-label {
+        @apply mb-2 block text-xs font-semibold uppercase tracking-[0.2em] text-silver;
+    }
+
+    .field {
+        @apply block w-full rounded-none border border-line bg-ink-soft px-4 py-3 text-sm text-white placeholder:text-silver/50
+               transition-colors duration-200 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold;
+    }
+
+    .field-error {
+        @apply mt-2 text-sm text-danger;
+    }
+
+    /* Badges */
+    .badge-gold {
+        @apply badge border-gold/40 text-gold;
+    }
+
+    .badge-muted {
+        @apply badge border-line text-silver;
+    }
+
+    /* Scroll reveal (activated by resources/js/app.js) */
+    .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.9s var(--ease-elegant), transform 0.9s var(--ease-elegant);
+    }
+
+    .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Without JavaScript, reveal elements must still be visible. */
+.no-js .reveal {
+    opacity: 1;
+    transform: none;
+}
