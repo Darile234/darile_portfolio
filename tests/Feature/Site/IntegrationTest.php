@@ -31,7 +31,7 @@ class IntegrationTest extends TestCase
             $locs->push((string) $url->loc);
         }
 
-        $this->assertCount(4, $locs);
+        $this->assertCount(6, $locs); // home, projects, contact, privacy, terms + the published project
 
         $this->assertTrue($locs->contains(route('home')));
         $this->assertTrue($locs->contains(route('projects.show', 'public-one')));

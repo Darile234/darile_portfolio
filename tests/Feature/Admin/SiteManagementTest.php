@@ -29,7 +29,7 @@ class SiteManagementTest extends AdminTestCase
         $photo = Setting::get('profile_photo');
         Storage::disk('public')->assertExists($photo);
         [$w, $h] = getimagesizefromstring(Storage::disk('public')->get($photo));
-        $this->assertSame([960, 1200], [$w, $h], 'Portrait is cropped to 4:5 and resized.');
+        $this->assertSame([1067, 1600], [$w, $h], 'Photo keeps its proportions and is downsized to 1600 px.');
 
         $this->get('/')
             ->assertSee('I build reliable web applications.')

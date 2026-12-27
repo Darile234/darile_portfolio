@@ -1,8 +1,7 @@
-{{-- Expects $eyebrow, $title; optional $intro, $align ('left'|'center'). --}}
-<div @class(['reveal mb-14 max-w-3xl sm:mb-16', 'mx-auto text-center' => ($align ?? 'left') === 'center'])>
-    <p @class(['eyebrow', 'justify-center' => ($align ?? 'left') === 'center'])>{{ $eyebrow }}</p>
-    <h2 class="section-title mt-5">{!! $title !!}</h2>
+{{-- "My <gold>Technical Skills</gold> ——" heading. Expects $title (HTML); optional $intro, $align ('left'|'center'), $class. --}}
+<div @class(['reveal max-w-3xl', $class ?? 'mb-10 sm:mb-12', 'mx-auto text-center' => ($align ?? 'left') === 'center'])>
+    <h2 @class(['section-title', 'section-title-line' => ($align ?? 'left') !== 'center', 'section-title-center' => ($align ?? 'left') === 'center'])><span>{!! $title !!}</span></h2>
     @if (! empty($intro))
-        <p class="mt-5 text-lg leading-relaxed text-silver">{{ $intro }}</p>
+        <p class="mt-2 text-base leading-relaxed text-silver sm:text-lg">{{ $intro }}</p>
     @endif
 </div>

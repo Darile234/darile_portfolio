@@ -1,7 +1,8 @@
 @props([
     'wordmark' => true,   // show "DARILE WILSON" next to the monogram
     'size' => 'size-10',  // Tailwind size classes for the monogram
-    'compact' => false,     // tighter wordmark for narrow spaces (e.g. admin sidebar)
+    'compact' => false,   // tighter wordmark for narrow spaces (e.g. admin sidebar)
+    'tagline' => true,    // "Software Engineer" line under the name
 ])
 
 @php($clipId = 'dw-w-'.\Illuminate\Support\Str::random(6))
@@ -23,8 +24,10 @@
     </svg>
     @if ($wordmark)
         <span class="flex flex-col whitespace-nowrap leading-none">
-            <span @class(['font-display font-semibold text-white', 'text-lg tracking-[0.22em]' => ! $compact, 'text-base tracking-[0.16em]' => $compact])>DARILE WILSON</span>
-            <span @class(['mt-1 font-semibold uppercase text-gold', 'text-[0.6rem] tracking-[0.42em]' => ! $compact, 'text-[0.55rem] tracking-[0.3em]' => $compact])>Software Engineer</span>
+            <span @class(['font-display font-semibold text-white', 'text-xl tracking-[0.16em]' => ! $compact, 'text-base tracking-[0.14em]' => $compact])>DARILE <span class="text-gold">WILSON</span></span>
+            @if ($tagline)
+                <span @class(['mt-1.5 font-semibold uppercase text-silver', 'text-[0.58rem] tracking-[0.38em]' => ! $compact, 'text-[0.52rem] tracking-[0.28em]' => $compact])>Software Engineer</span>
+            @endif
         </span>
     @endif
 </span>

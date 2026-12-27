@@ -4,13 +4,7 @@
 export function initHeader() {
     const header = document.querySelector('[data-site-header]');
     if (!header) return;
-    const update = () => {
-        const scrolled = window.scrollY > 24;
-        header.classList.toggle('bg-ink/90', scrolled);
-        header.classList.toggle('backdrop-blur-lg', scrolled);
-        header.classList.toggle('border-line', scrolled);
-        header.classList.toggle('border-transparent', !scrolled);
-    };
+    const update = () => header.classList.toggle('shadow-[0_10px_40px_-20px_rgba(0,0,0,0.9)]', window.scrollY > 24);
     update();
     window.addEventListener('scroll', update, { passive: true });
 }
@@ -38,6 +32,80 @@ export function initMobileMenu(renderIcons) {
         }
     });
     window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && setOpen(false));
+}
+
+/** Header dropdowns: hover opens them on desktop; the chevron button toggles them for keyboard and touch. */
+export function initDropdowns() {
+    const dropdowns = [...document.querySelectorAll('[data-dropdown]')];
+    if (!dropdowns.length) return;
+
+    const setOpen = (dropdown, open) => {
+        dropdown.toggleAttribute('data-open', open);
+        dropdown.querySelector('[data-dropdown-toggle]')?.setAttribute('aria-expanded', String(open));
+    };
+
+    dropdowns.forEach((dropdown) => {
+        dropdown.querySelector('[data-dropdown-toggle]')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setOpen(dropdown, !dropdown.hasAttribute('data-open'));
+        });
+        dropdown.addEventListener('focusout', (e) => {
+            if (!dropdown.contains(e.relatedTarget)) setOpen(dropdown, false);
+        });
+    });
+    document.addEventListener('click', () => dropdowns.forEach((d) => setOpen(d, false)));
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        dropdowns.filter((d) => d.hasAttribute('data-open')).forEach((d) => {
+            setOpen(d, false);
+            d.querySelector('[data-dropdown-toggle]')?.focus();
+        });
+    });
+}
+
+/** Home page: highlights the header link of the section currently on screen. */
+export function initScrollSpy() {
+    const links = [...document.querySelectorAll('[data-nav-spy]')];
+    const sections = links
+        .map((link) => document.getElementById(link.dataset.navSpy))
+        .filter((section, i, all) => section && all.indexOf(section) === i)
+        .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    if (!document.getElementById('home') || sections.length < 2 || !('IntersectionObserver' in window)) return;
+
+    const activate = (id) => links.forEach((link) => {
+        const active = link.dataset.navSpy === id;
+        link.toggleAttribute('data-active', active);
+        if (link.getAttribute('href')?.startsWith('#')) {
+            active ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current');
+        }
+    });
+
+    const visible = new Map();
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => visible.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0));
+        // The section occupying the band around the top third of the viewport wins.
+        const current = sections.find((s) => (visible.get(s.id) ?? 0) > 0);
+        if (current) activate(current.id);
+    }, { rootMargin: '-35% 0px -60% 0px', threshold: [0, 0.01] });
+    sections.forEach((section) => observer.observe(section));
+}
+
+/** Show/hide toggles: <button data-disclosure="panel-id"> with an optional [data-disclosure-label]. */
+export function initDisclosures() {
+    document.querySelectorAll('[data-disclosure]').forEach((button) => {
+        const panel = document.getElementById(button.dataset.disclosure);
+        if (!panel) return;
+        const label = button.querySelector('[data-disclosure-label]');
+        const closedText = label?.textContent;
+        button.addEventListener('click', () => {
+            const open = panel.hidden;
+            panel.hidden = !open;
+            button.setAttribute('aria-expanded', String(open));
+            if (label) label.textContent = open ? 'Show less' : closedText;
+            button.querySelector('svg')?.classList.toggle('rotate-90', open);
+            if (open) panel.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+        });
+    });
 }
 
 /** Prevents double submissions: disables the button once the form is sent. */

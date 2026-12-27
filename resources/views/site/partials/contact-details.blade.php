@@ -11,7 +11,7 @@
         <ul class="space-y-6">
             @foreach ($details as $d)
                 <li class="flex items-start gap-4">
-                    <span class="flex size-12 shrink-0 items-center justify-center border border-gold/40 text-gold"><i data-lucide="{{ $d['icon'] }}" class="size-5"></i></span>
+                    <span class="flex size-12 shrink-0 items-center justify-center rounded-xl border border-gold/40 text-gold"><i data-lucide="{{ $d['icon'] }}" class="size-5"></i></span>
                     <span>
                         <span class="block text-xs font-semibold uppercase tracking-[0.25em] text-silver">{{ $d['label'] }}</span>
                         @if ($d['href'])

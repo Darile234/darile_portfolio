@@ -1,9 +1,12 @@
-@props(['name' => null, 'label' => null])
+@props(['name' => null, 'label' => null, 'colored' => false])
 
-@php($svg = \App\Support\TechIcons::svg($name))
+@php
+    $svg = \App\Support\TechIcons::svg($name);
+    $color = $colored ? \App\Support\TechIcons::color($name) : null;
+@endphp
 
 @if ($svg)
-    <span {{ $attributes->merge(['class' => 'inline-flex size-6 shrink-0 [&>svg]:size-full']) }} @if ($label) role="img" aria-label="{{ $label }}" @else aria-hidden="true" @endif>{!! $svg !!}</span>
+    <span {{ $attributes->merge(['class' => 'inline-flex size-6 shrink-0 [&>svg]:size-full']) }} @if ($color) style="color: {{ $color }}" @endif @if ($label) role="img" aria-label="{{ $label }}" @else aria-hidden="true" @endif>{!! $svg !!}</span>
 @else
     <span {{ $attributes->merge(['class' => 'inline-flex size-6 shrink-0 items-center justify-center']) }} aria-hidden="true"><i data-lucide="code-2" class="size-full"></i></span>
 @endif

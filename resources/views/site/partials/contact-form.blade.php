@@ -51,7 +51,10 @@
         @error('message')<p id="contact-message-error" class="field-error">{{ $message }}</p>@enderror
     </div>
 
-    <button type="submit" class="btn-gold w-full sm:w-auto" data-submit-once>
-        <i data-lucide="send" class="size-4"></i> Send message
-    </button>
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <button type="submit" class="btn-gold w-full sm:w-auto" data-submit-once>
+            <i data-lucide="send" class="size-4"></i> Send message
+        </button>
+        <p class="text-xs text-silver">Your details are used only to reply to you. See the <a href="{{ route('privacy') }}" class="text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold">Privacy Policy</a>.</p>
+    </div>
 </form>

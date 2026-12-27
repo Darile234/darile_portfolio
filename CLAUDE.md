@@ -17,8 +17,9 @@ Personal portfolio + admin dashboard. Laravel 13, Blade, Tailwind CSS v4 (Vite),
 ## Design system
 - Tokens in `resources/css/app.css` `@theme`: `ink`, `charcoal`, `gold`, `gold-muted`, `silver`, `white` (+ `line`, `ink-soft`, `gold-pale`).
 - Fonts: `font-display` (Cormorant Garamond, headings), `font-sans` (Manrope). Self-hosted via the Vite fonts plugin + `@fonts`.
-- Component classes: `container-dw`, `section`, `eyebrow`, `section-title`, `btn-gold|outline|ghost|danger`, `card`, `card-hover`, `field`, `field-label`, `field-error`, `badge-gold|muted`, `reveal`.
-- Icons: add the PascalCase name to `resources/js/icons.js`, then `<i data-lucide="kebab-name">`. Brand logos: `<x-brand-icon name="github" />`.
+- Component classes: `container-dw`, `section`, `eyebrow`, `section-title` (+ `section-title-line`), `streak`, `btn-gold|outline|ghost|danger`, `card`, `card-hover`, `field`, `field-label`, `field-error`, `badge-gold|muted`, `reveal`.
+- Icons: add the PascalCase name to `resources/js/icons.js`, then `<i data-lucide="kebab-name">`. Brand logos: `<x-brand-icon name="github" />`; tech logos `<x-tech-icon name="laravel" colored />` (both synced from simple-icons by `node scripts/sync-tech-icons.mjs`).
+- Headline text: `<x-highlight :text="..." />` shows `*words*` in gold.
 - Logo: `<x-logo />` (monogram + wordmark), files in `public/images/brand/`, `public/favicon.*`.
 
 ## Content rules

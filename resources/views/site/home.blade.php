@@ -1,187 +1,226 @@
 <x-layouts.site>
-    {{-- ============================== HERO ============================== --}}
-    <section id="home" class="relative flex min-h-[100svh] items-center overflow-hidden pt-28 pb-20 lg:pt-32">
-        <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"></div>
-        <div aria-hidden="true" class="pointer-events-none absolute top-1/4 -right-40 h-[520px] w-[520px] rounded-full bg-gold/10 blur-[140px]"></div>
+    @php
+        $owner = $site['owner_name'] ?? 'Darile Wilson';
+        $firstName = Str::upper(Str::before($owner, ' '));
+        $lastName = Str::upper(Str::after($owner, ' '));
+    @endphp
 
-        <div class="container-dw relative grid items-center gap-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20">
-            <div class="animate-fade-up">
+    {{-- ============================== HERO ============================== --}}
+    <section id="home" class="relative overflow-hidden border-b border-gold/30">
+        @include('site.partials.streaks', ['variant' => 'hero'])
+
+        {{-- Two columns on desktop: the text never overlaps the photograph. --}}
+        <div class="container-dw relative grid pt-[72px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-10">
+            <div class="order-2 animate-fade-up pt-6 pb-16 lg:order-1 lg:py-20">
                 @if (($site['availability_enabled'] ?? '0') === '1' && ! empty($site['availability_text']))
-                    <p class="mb-8 inline-flex items-center gap-3 border border-success/30 bg-success/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-success">
-                        <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60"></span><span class="relative inline-flex size-2 rounded-full bg-success"></span></span>
+                    <p class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.06] px-4 py-1.5 text-sm font-medium text-white backdrop-blur">
+                        <span class="relative flex size-2.5"><span class="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60"></span><span class="relative inline-flex size-2.5 rounded-full bg-success"></span></span>
                         {{ $site['availability_text'] }}
                     </p>
-                @else
-                    <p class="eyebrow mb-8">{{ $site['motto'] ?? 'Dream big. Build better.' }}</p>
                 @endif
 
-                <h1 class="font-display text-[3.4rem] leading-[0.92] font-semibold tracking-tight text-white sm:text-7xl lg:text-[6.2rem]">
-                    {{ Str::upper(Str::before($site['owner_name'] ?? 'Darile Wilson', ' ')) }}<br>
-                    <span class="text-gold-gradient">{{ Str::upper(Str::after($site['owner_name'] ?? 'Darile Wilson', ' ')) }}</span>
+                <h1 class="font-display text-[3.1rem] leading-[0.95] font-bold tracking-tight text-white min-[400px]:text-6xl sm:text-7xl lg:text-6xl xl:text-7xl">
+                    {{ $firstName }} <span class="text-gold">{{ $lastName }}</span>
                 </h1>
 
-                <p class="mt-6 flex items-center gap-4 text-sm font-semibold uppercase tracking-[0.42em] text-silver sm:text-base">
-                    <span class="h-px w-10 bg-gold"></span>{{ $site['professional_title'] ?? 'Software Engineer' }}
-                </p>
+                <p class="mt-4 text-base font-medium tracking-[0.38em] text-white uppercase sm:text-2xl sm:tracking-[0.42em]">{{ $site['professional_title'] ?? 'Software Engineer' }}</p>
+                <span aria-hidden="true" class="mt-5 block h-1 w-56 rounded-full bg-gradient-to-r from-gold via-gold/70 to-transparent sm:w-72"></span>
 
-                <p class="mt-10 max-w-xl font-display text-3xl leading-snug text-white sm:text-4xl">
-                    {{ $site['hero_headline'] ?? '' }}
-                    <span class="block italic text-gold-pale/90">{{ $site['hero_subheadline'] ?? '' }}</span>
-                </p>
-
-                @if (! empty($site['hero_intro']))
-                    <p class="mt-6 max-w-xl text-base leading-relaxed text-silver sm:text-lg">{{ $site['hero_intro'] }}</p>
+                @if (filled($site['hero_headline'] ?? null) || filled($site['hero_subheadline'] ?? null))
+                    <p class="mt-8 text-xl leading-snug font-medium text-white sm:text-2xl">
+                        <x-highlight :text="$site['hero_headline'] ?? ''" />
+                        @if (filled($site['hero_subheadline'] ?? null))
+                            <span class="block"><x-highlight :text="$site['hero_subheadline']" /></span>
+                        @endif
+                    </p>
                 @endif
 
-                <div class="mt-10 flex flex-col gap-4 sm:flex-row">
-                    <a href="{{ route('projects.index') }}" class="btn-gold">
-                        View my projects <i data-lucide="arrow-right" class="size-4"></i>
+                @if (! empty($site['hero_intro']))
+                    <p class="mt-5 max-w-lg text-base leading-relaxed text-silver">{{ $site['hero_intro'] }}</p>
+                @endif
+
+                <div class="mt-9 flex flex-col gap-4 min-[480px]:flex-row">
+                    <a href="{{ route('projects.index') }}" class="btn-gold px-7 py-3.5 text-base">
+                        <i data-lucide="code" class="size-5"></i> View My Projects <i data-lucide="arrow-right" class="size-5"></i>
                     </a>
-                    <a href="#contact" class="btn-outline">Contact me</a>
+                    <a href="#contact" class="btn-outline px-7 py-3.5 text-base">
+                        <i data-lucide="mail" class="size-5"></i> Contact Me
+                    </a>
                 </div>
 
                 @if ($socials->isNotEmpty())
-                    <div class="mt-10">@include('site.partials.socials')</div>
+                    <div class="mt-9">@include('site.partials.socials')</div>
                 @endif
             </div>
 
-            <div class="animate-fade-up [animation-delay:150ms]">
+            {{-- The whole square photograph (head to laptop), aligned to the bottom edge of the hero. --}}
+            <div class="relative isolate order-1 mx-auto aspect-square w-full max-w-[560px] lg:order-2 lg:max-w-none lg:self-end">
+                {{-- Subtle gold light behind the photograph --}}
+                <div aria-hidden="true" class="pointer-events-none absolute inset-[6%_8%_0_8%] -z-10 rounded-full bg-[radial-gradient(ellipse_at_55%_35%,rgba(212,175,55,0.30),rgba(184,150,62,0.10)_45%,transparent_70%)] blur-2xl"></div>
+                <div aria-hidden="true" class="pointer-events-none absolute right-[10%] bottom-0 left-[10%] h-px bg-gradient-to-r from-transparent via-gold to-transparent"></div>
                 @include('site.partials.portrait', ['variant' => 'hero'])
             </div>
         </div>
-
-        <a href="#{{ $sections['about'] ? 'about' : ($sections['skills'] ? 'skills' : 'contact') }}" class="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[0.6rem] uppercase tracking-[0.4em] text-silver/60 transition hover:text-gold md:flex" aria-label="Scroll to next section">
-            Scroll <i data-lucide="chevron-down" class="size-4 animate-bounce"></i>
-        </a>
     </section>
-
-    {{-- ============================== ABOUT ============================== --}}
-    @if ($sections['about'])
-        <section id="about" class="section relative border-t border-line">
-            <div class="container-dw">
-                @include('site.partials.section-heading', ['eyebrow' => 'About me', 'title' => 'The engineer <span class="italic text-gold">behind the code</span>'])
-
-                <div @class(['grid gap-14 lg:gap-20', 'lg:grid-cols-[0.8fr_1.2fr]' => ! empty($site['profile_photo'])])>
-                    @if (! empty($site['profile_photo']))
-                        <div class="reveal">@include('site.partials.portrait', ['variant' => 'about'])</div>
-                    @endif
-
-                    <div class="reveal space-y-10">
-                        <x-rich-text :text="$site['about_intro'] ?? null" class="[&_p:first-child]:font-display [&_p:first-child]:text-2xl [&_p:first-child]:leading-snug [&_p:first-child]:text-white sm:[&_p:first-child]:text-3xl" />
-
-                        <div class="grid gap-6 sm:grid-cols-2">
-                            @foreach ([['about_background', 'Background', 'briefcase'], ['about_interests', 'Interests', 'sparkles'], ['about_objectives', 'Career objectives', 'award']] as [$key, $label, $icon])
-                                @if (! empty($site[$key]))
-                                    <div @class(['card p-7', 'sm:col-span-2' => $key === 'about_objectives'])>
-                                        <p class="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em] text-gold"><i data-lucide="{{ $icon }}" class="size-4"></i>{{ $label }}</p>
-                                        <x-rich-text :text="$site[$key]" class="!text-base" />
-                                    </div>
-                                @endif
-                            @endforeach
-                        </div>
-
-                        @if ($sections['cv'])
-                            <a href="{{ route('cv.download') }}" class="btn-outline"><i data-lucide="download" class="size-4"></i> Download my CV</a>
-                        @endif
-                    </div>
-                </div>
-            </div>
-        </section>
-    @endif
 
     {{-- ============================== SKILLS ============================== --}}
     @if ($skillGroups->isNotEmpty())
-        <section id="skills" class="section relative border-t border-line bg-ink-soft">
+        @php $allSkills = $skillGroups->flatMap(fn ($group) => $group['skills']); @endphp
+        <section id="skills" class="relative scroll-mt-16 border-b border-gold/20 bg-gradient-to-b from-ink-soft to-ink py-14 sm:py-16">
             <div class="container-dw">
-                @include('site.partials.section-heading', ['eyebrow' => 'Technical skills', 'title' => 'Tools of <span class="italic text-gold">the craft</span>'])
+                @include('site.partials.section-heading', [
+                    'title' => 'My <span class="text-gold">Technical Skills</span>',
+                    'intro' => 'Technologies I work with to build modern solutions',
+                    'class' => 'mb-8',
+                ])
 
-                <div class="space-y-14">
-                    @foreach ($skillGroups as $group)
-                        <div class="reveal">
-                            <h3 class="mb-6 flex items-center gap-4 text-sm font-sans font-semibold uppercase tracking-[0.3em] text-silver">
-                                {{ $group['name'] }} <span class="h-px flex-1 bg-line"></span>
-                            </h3>
-                            <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                                @foreach ($group['skills'] as $skill)
-                                    <li class="card card-hover group flex items-start gap-4 p-5">
-                                        <span class="flex size-12 shrink-0 items-center justify-center border border-line bg-ink text-silver transition group-hover:border-gold/50 group-hover:text-gold">
-                                            <x-tech-icon :name="$skill->icon" class="size-6" />
-                                        </span>
-                                        <div class="min-w-0 flex-1">
-                                            <p class="font-semibold text-white">{{ $skill->name }}</p>
-                                            @if ($skill->level)
-                                                <div class="mt-2 flex items-center gap-3">
-                                                    <span class="flex gap-1" aria-hidden="true">
-                                                        @for ($i = 1; $i <= 4; $i++)
-                                                            <span @class(['h-1 w-5', 'bg-gold' => $i <= $skill->level->rank(), 'bg-line' => $i > $skill->level->rank()])></span>
-                                                        @endfor
-                                                    </span>
-                                                    <span class="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-silver">{{ $skill->level->label() }}</span>
-                                                </div>
-                                            @endif
-                                            @if ($skill->description)
-                                                <p class="mt-2 text-sm leading-relaxed text-silver">{{ $skill->description }}</p>
-                                            @endif
-                                        </div>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        </div>
+                <ul class="reveal flex flex-wrap gap-x-3 gap-y-5 sm:gap-x-5">
+                    @foreach ($allSkills as $skill)
+                        <li class="group flex w-[72px] flex-col items-center gap-2 text-center sm:w-[84px]" @if ($skill->description) title="{{ $skill->description }}" @endif>
+                            <span class="flex size-16 items-center justify-center rounded-xl border border-line bg-gradient-to-b from-charcoal-light to-ink-soft shadow-lg shadow-black/40 transition duration-300 group-hover:-translate-y-1 group-hover:border-gold/60 sm:size-[72px]">
+                                <x-tech-icon :name="$skill->icon" colored class="size-9 sm:size-10" />
+                            </span>
+                            <span class="text-xs leading-tight font-medium text-white sm:text-sm">{{ $skill->name }}</span>
+                            @if ($skill->level)
+                                <span class="-mt-1 text-[0.65rem] font-semibold tracking-wide text-gold/90 uppercase">{{ $skill->level->label() }}</span>
+                            @endif
+                        </li>
                     @endforeach
-                </div>
+                </ul>
             </div>
         </section>
     @endif
 
     {{-- ============================== PROJECTS ============================== --}}
     @if ($projects->isNotEmpty())
-        <section id="projects" class="section relative border-t border-line">
+        @php
+            $featured = $projects->where('is_featured', true)->take(2);
+            $others = $projects->diff($featured);
+        @endphp
+        <section id="projects" class="relative scroll-mt-16 overflow-hidden border-b border-gold/30 py-14 sm:py-20">
+            @include('site.partials.streaks', ['variant' => 'projects'])
+            <div class="container-dw relative">
+                <div class="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
+                    @include('site.partials.section-heading', [
+                        'title' => 'Featured <span class="text-gold">Projects</span>',
+                        'intro' => 'Some of my recent work and contributions',
+                        'class' => '',
+                    ])
+                    <a href="{{ route('projects.index') }}" class="btn-outline btn-sm reveal w-fit shrink-0 sm:mt-2">View All Projects <i data-lucide="arrow-right" class="size-4"></i></a>
+                </div>
+
+                @if ($featured->isNotEmpty())
+                    <div class="space-y-6 lg:max-w-[64%]">
+                        @foreach ($featured as $project)
+                            <div class="reveal">@include('site.partials.project-featured')</div>
+                        @endforeach
+                    </div>
+                @endif
+
+                @if ($others->isNotEmpty())
+                    <div @class(['grid gap-6 md:grid-cols-2 lg:grid-cols-3', 'mt-10' => $featured->isNotEmpty()])>
+                        @foreach ($others as $project)
+                            <div class="reveal" style="transition-delay: {{ ($loop->index % 3) * 90 }}ms">@include('site.partials.project-card')</div>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+        </section>
+    @endif
+
+    {{-- ============================== ABOUT ============================== --}}
+    @if ($sections['about'])
+        @php
+            $facts = array_filter([
+                ['graduation-cap', 'Education', $site['about_fact_education'] ?? null],
+                ['briefcase', 'Experience', $site['about_fact_experience'] ?? null],
+                ['target', 'Career Goal', $site['about_fact_goal'] ?? null],
+            ], fn ($fact) => filled($fact[2]));
+            $more = array_filter([
+                ['about_background', 'Background', 'briefcase'],
+                ['about_interests', 'Interests', 'sparkles'],
+                ['about_objectives', 'Career objectives', 'award'],
+            ], fn ($item) => filled($site[$item[0]] ?? null));
+        @endphp
+        <section id="about" class="relative scroll-mt-16 border-b border-gold/20 bg-gradient-to-b from-ink to-ink-soft py-14 sm:py-16">
             <div class="container-dw">
-                <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-                    @include('site.partials.section-heading', ['eyebrow' => 'Portfolio', 'title' => 'Selected <span class="italic text-gold">work</span>'])
-                    @if ($projectCount > $projects->count())
-                        <a href="{{ route('projects.index') }}" class="btn-outline reveal mb-14 shrink-0 sm:mb-16">All projects <i data-lucide="arrow-right" class="size-4"></i></a>
+                <div @class(['grid items-center gap-10', 'lg:grid-cols-[260px_minmax(0,1fr)]' => ! $facts, 'lg:grid-cols-[260px_minmax(0,1fr)_auto_minmax(0,320px)]' => $facts])>
+                    <div class="reveal">@include('site.partials.portrait', ['variant' => 'about'])</div>
+
+                    <div class="reveal">
+                        <h2 class="section-title">About <span class="text-gold">Me</span></h2>
+                        <x-rich-text :text="$site['about_intro'] ?? null" class="mt-3 !text-base text-white/85 sm:!text-lg" />
+                        @if ($more)
+                            <button type="button" class="btn-outline btn-sm mt-6" data-disclosure="about-more" aria-expanded="false" aria-controls="about-more">
+                                <span data-disclosure-label>Learn More</span> <i data-lucide="arrow-right" class="size-4"></i>
+                            </button>
+                        @elseif ($sections['cv'])
+                            <a href="{{ route('cv.download') }}" class="btn-outline btn-sm mt-6"><i data-lucide="download" class="size-4"></i> Download my CV</a>
+                        @endif
+                    </div>
+
+                    @if ($facts)
+                        <span aria-hidden="true" class="hidden h-40 w-0.5 rounded-full bg-gradient-to-b from-transparent via-gold to-transparent lg:block"></span>
+                        <ul class="reveal space-y-6 border-t border-line pt-8 lg:border-0 lg:pt-0">
+                            @foreach ($facts as [$icon, $label, $value])
+                                <li class="flex items-start gap-4">
+                                    <i data-lucide="{{ $icon }}" class="mt-0.5 size-7 shrink-0 text-gold"></i>
+                                    <span>
+                                        <span class="block font-semibold text-white">{{ $label }}</span>
+                                        <span class="block text-sm text-silver">{{ $value }}</span>
+                                    </span>
+                                </li>
+                            @endforeach
+                        </ul>
                     @endif
                 </div>
 
-                <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                    @foreach ($projects as $project)
-                        <div class="reveal" style="transition-delay: {{ ($loop->index % 3) * 90 }}ms">@include('site.partials.project-card')</div>
-                    @endforeach
-                </div>
+                @if ($more)
+                    <div id="about-more" hidden class="mt-10 grid gap-6 md:grid-cols-2">
+                        @foreach ($more as [$key, $label, $icon])
+                            <div @class(['card p-7', 'md:col-span-2' => $loop->last && $loop->count % 2 === 1])>
+                                <p class="mb-4 flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-gold uppercase"><i data-lucide="{{ $icon }}" class="size-4"></i>{{ $label }}</p>
+                                <x-rich-text :text="$site[$key]" class="!text-base" />
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
             </div>
         </section>
     @endif
 
     {{-- ============================== EXPERIENCE ============================== --}}
     @if ($experiences->isNotEmpty())
-        <section id="experience" class="section relative border-t border-line bg-ink-soft">
+        <section id="experience" class="section relative scroll-mt-16 border-b border-line">
             <div class="container-dw">
-                @include('site.partials.section-heading', ['eyebrow' => 'Experience', 'title' => 'Professional <span class="italic text-gold">journey</span>'])
+                @include('site.partials.section-heading', ['title' => 'Work <span class="text-gold">Experience</span>', 'intro' => 'Where I have worked and what I contributed'])
 
-                <ol class="relative ml-3 border-l border-line md:ml-0 md:border-l-0">
+                <ol class="relative ml-2 space-y-6 border-l border-gold/30 pl-8 md:ml-3">
                     @foreach ($experiences as $job)
-                        <li class="reveal relative pb-14 pl-10 last:pb-0 md:grid md:grid-cols-[220px_1fr] md:gap-12 md:pl-0">
-                            <span aria-hidden="true" class="absolute top-1.5 -left-[7px] size-3.5 rotate-45 border border-gold bg-ink md:left-[213px]"></span>
-                            <span aria-hidden="true" class="absolute top-0 bottom-0 left-[219px] hidden w-px bg-line md:block"></span>
-                            <div class="mb-3 md:mb-0 md:pr-8 md:text-right">
-                                <p class="text-sm font-semibold uppercase tracking-[0.18em] text-gold">{{ $job->period }}</p>
-                                @if ($job->employment_type)<p class="mt-1 text-xs uppercase tracking-[0.18em] text-silver/70">{{ $job->employment_type }}</p>@endif
-                            </div>
-                            <div class="md:pl-8">
-                                <h3 class="text-3xl text-white">{{ $job->job_title }}</h3>
-                                <p class="mt-1 text-silver">{{ $job->organization }}@if ($job->location)<span class="text-silver/60"> · {{ $job->location }}</span>@endif</p>
+                        <li class="reveal relative">
+                            <span aria-hidden="true" class="absolute top-7 -left-[39px] size-3.5 rounded-full border-2 border-gold bg-ink"></span>
+                            <article class="card p-6 sm:p-8">
+                                <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
+                                    <div>
+                                        <h3 class="text-2xl font-semibold text-white">{{ $job->job_title }}</h3>
+                                        <p class="mt-1 text-silver">{{ $job->organization }}@if ($job->location)<span class="text-silver/60"> · {{ $job->location }}</span>@endif</p>
+                                    </div>
+                                    <div class="sm:text-right">
+                                        <p class="text-sm font-semibold text-gold">{{ $job->period }}</p>
+                                        @if ($job->employment_type)<p class="mt-0.5 text-xs text-silver/70">{{ $job->employment_type }}</p>@endif
+                                    </div>
+                                </div>
                                 @if ($job->description)<p class="mt-4 leading-relaxed text-silver">{{ $job->description }}</p>@endif
                                 @if (! empty($job->responsibilities))
                                     <ul class="mt-5 space-y-2.5">
                                         @foreach ($job->responsibilities as $item)
-                                            <li class="flex gap-3 text-silver"><span class="mt-[0.7em] h-px w-3 shrink-0 bg-gold"></span>{{ $item }}</li>
+                                            <li class="flex gap-3 text-silver"><span class="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-gold"></span>{{ $item }}</li>
                                         @endforeach
                                     </ul>
                                 @endif
                                 @if (! empty($job->achievements))
-                                    <div class="mt-6 border-l-2 border-gold/60 bg-gold/[0.04] p-5">
-                                        <p class="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-gold"><i data-lucide="award" class="size-4"></i> Key achievements</p>
+                                    <div class="mt-6 rounded-xl border-l-2 border-gold/60 bg-gold/[0.05] p-5">
+                                        <p class="mb-3 flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-gold uppercase"><i data-lucide="award" class="size-4"></i> Key achievements</p>
                                         <ul class="space-y-2">
                                             @foreach ($job->achievements as $item)
                                                 <li class="text-sm text-white/90">{{ $item }}</li>
@@ -189,7 +228,7 @@
                                         </ul>
                                     </div>
                                 @endif
-                            </div>
+                            </article>
                         </li>
                     @endforeach
                 </ol>
@@ -199,18 +238,18 @@
 
     {{-- ============================== EDUCATION ============================== --}}
     @if ($education->isNotEmpty())
-        <section id="education" class="section relative border-t border-line">
+        <section id="education" class="section relative scroll-mt-16 border-b border-line bg-ink-soft">
             <div class="container-dw">
-                @include('site.partials.section-heading', ['eyebrow' => 'Education', 'title' => 'Academic <span class="italic text-gold">foundation</span>'])
+                @include('site.partials.section-heading', ['title' => 'My <span class="text-gold">Education</span>', 'intro' => 'Academic background and qualifications'])
 
                 <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     @foreach ($education as $entry)
                         <article class="card card-hover reveal flex flex-col p-7">
-                            <div class="mb-6 flex items-center justify-between">
-                                <span class="flex size-12 items-center justify-center border border-gold/40 text-gold"><i data-lucide="graduation-cap" class="size-5"></i></span>
-                                @if ($entry->period)<span class="text-xs font-semibold uppercase tracking-[0.2em] text-silver">{{ $entry->period }}</span>@endif
+                            <div class="mb-6 flex items-center justify-between gap-4">
+                                <span class="flex size-12 items-center justify-center rounded-xl border border-gold/40 bg-gold/5 text-gold"><i data-lucide="graduation-cap" class="size-6"></i></span>
+                                @if ($entry->period)<span class="text-sm font-medium text-silver">{{ $entry->period }}</span>@endif
                             </div>
-                            <h3 class="text-3xl text-white">{{ $entry->qualification }}</h3>
+                            <h3 class="text-2xl font-semibold text-white">{{ $entry->qualification }}</h3>
                             @if ($entry->field_of_study)<p class="mt-1 text-gold">{{ $entry->field_of_study }}</p>@endif
                             @if ($entry->institution)<p class="mt-3 text-sm text-silver">{{ $entry->institution }}@if ($entry->location) · {{ $entry->location }}@endif</p>@endif
                             @if ($entry->grade)<p class="mt-2 text-sm text-silver/80">{{ $entry->grade }}</p>@endif
@@ -224,27 +263,26 @@
 
     {{-- ============================== CV BAND ============================== --}}
     @if ($sections['cv'])
-        <section class="relative overflow-hidden border-t border-line bg-ink-soft py-20">
-            <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.12),transparent_65%)]"></div>
-            <div class="container-dw reveal relative flex flex-col items-center gap-8 text-center">
-                <p class="eyebrow justify-center">Curriculum vitae</p>
-                <h2 class="section-title max-w-3xl">Want the full picture? <span class="italic text-gold">Download my CV.</span></h2>
+        <section class="relative overflow-hidden border-b border-line py-16">
+            @include('site.partials.streaks', ['variant' => 'projects'])
+            <div class="container-dw reveal relative flex flex-col items-center gap-6 text-center">
+                <h2 class="section-title max-w-3xl">Want the full picture? <span class="text-gold">Download my CV.</span></h2>
                 <a href="{{ route('cv.download') }}" class="btn-gold"><i data-lucide="download" class="size-4"></i> Download CV (PDF)</a>
             </div>
         </section>
     @endif
 
     {{-- ============================== CONTACT ============================== --}}
-    <section id="contact" class="section relative border-t border-line">
+    <section id="contact" class="section relative scroll-mt-16">
         <div class="container-dw">
             @include('site.partials.section-heading', [
-                'eyebrow' => 'Contact',
-                'title' => 'Let’s build something <span class="italic text-gold">exceptional</span>',
+                'title' => 'Get In <span class="text-gold">Touch</span>',
+                'align' => 'center',
                 'intro' => 'Have a project, an opportunity or a question? Send a message and I will get back to you.',
             ])
 
-            @php($hasDetails = $socials->isNotEmpty() || filled($site['contact_email'] ?? null) || filled($site['contact_phone'] ?? null) || filled($site['contact_location'] ?? null))
-            <div @class(['grid gap-14 lg:gap-20', 'lg:grid-cols-[0.8fr_1.2fr]' => $hasDetails, 'mx-auto max-w-3xl' => ! $hasDetails])>
+            @php $hasDetails = $socials->isNotEmpty() || filled($site['contact_email'] ?? null) || filled($site['contact_phone'] ?? null) || filled($site['contact_location'] ?? null); @endphp
+            <div @class(['grid gap-12 lg:gap-16', 'lg:grid-cols-[0.8fr_1.2fr]' => $hasDetails, 'mx-auto max-w-3xl' => ! $hasDetails])>
                 @if ($hasDetails)<div class="reveal">@include('site.partials.contact-details')</div>@endif
                 <div class="card reveal relative p-6 sm:p-10">@include('site.partials.contact-form')</div>
             </div>

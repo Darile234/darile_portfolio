@@ -20,6 +20,8 @@ class SeoController extends Controller
             ['loc' => route('home'), 'lastmod' => max($latest, $settingsUpdated ?? $latest), 'priority' => '1.0'],
             ['loc' => route('projects.index'), 'lastmod' => $latest, 'priority' => '0.8'],
             ['loc' => route('contact.create'), 'lastmod' => null, 'priority' => '0.5'],
+            ['loc' => route('privacy'), 'lastmod' => null, 'priority' => '0.2'],
+            ['loc' => route('terms'), 'lastmod' => null, 'priority' => '0.2'],
         ];
 
         foreach ($projects as $project) {

@@ -21,8 +21,8 @@ class SettingsSeeder extends Seeder
             'motto' => 'Dream big. Build better.',
 
             // Hero
-            'hero_headline' => 'Building digital solutions.',
-            'hero_subheadline' => 'Turning ideas into powerful technology.',
+            'hero_headline' => '*Building* digital solutions.',
+            'hero_subheadline' => 'Turning ideas into *powerful technology.*',
             'hero_intro' => null,
 
             // Availability (hidden until set)
@@ -34,6 +34,9 @@ class SettingsSeeder extends Seeder
             'about_background' => null,
             'about_interests' => null,
             'about_objectives' => null,
+            'about_fact_education' => null,
+            'about_fact_experience' => null,
+            'about_fact_goal' => null,
             'profile_photo' => null,
 
             // Contact

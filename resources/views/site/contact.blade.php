@@ -1,7 +1,7 @@
 <x-layouts.site title="Contact" description="Get in touch with Darile Wilson, software engineer — projects, opportunities and collaborations.">
     @include('site.partials.page-hero', [
         'eyebrow' => 'Contact',
-        'title' => 'Let’s build something <span class="italic text-gold">exceptional</span>',
+        'title' => 'Let’s build something <span class="text-gold">exceptional</span>',
         'intro' => 'Have a project, an opportunity or a question? Send a message and I will get back to you.',
     ])
 

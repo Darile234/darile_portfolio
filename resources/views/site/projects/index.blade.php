@@ -1,7 +1,7 @@
 <x-layouts.site title="Projects" description="Software projects by Darile Wilson — case studies, technologies and live demonstrations.">
     @include('site.partials.page-hero', [
         'eyebrow' => 'Portfolio',
-        'title' => 'Projects &amp; <span class="italic text-gold">case studies</span>',
+        'title' => 'Projects &amp; <span class="text-gold">case studies</span>',
     ])
 
     <section class="section !pt-14">

@@ -16,7 +16,7 @@
                     @if ($project->is_featured)<span class="badge-muted"><i data-lucide="star" class="size-3 text-gold"></i> Featured</span>@endif
                 </div>
 
-                <h1 class="mt-6 font-display text-5xl leading-[1.02] text-white sm:text-7xl">{{ $project->title }}</h1>
+                <h1 class="mt-6 font-display text-5xl leading-[1.02] font-semibold text-white sm:text-7xl">{{ $project->title }}</h1>
                 @if ($project->summary)
                     <p class="mt-6 max-w-3xl text-xl leading-relaxed text-silver">{{ $project->summary }}</p>
                 @endif
@@ -34,8 +34,8 @@
 
         @if ($project->cover_url)
             <div class="container-dw -mb-px pt-14">
-                <figure class="reveal border border-line bg-charcoal p-2 sm:p-3">
-                    <img src="{{ $project->cover_url }}" alt="{{ $project->cover_alt ?: 'Screenshot of '.$project->title }}" width="1600" height="1000" class="w-full" fetchpriority="high">
+                <figure class="reveal overflow-hidden rounded-2xl border border-line bg-charcoal p-2 sm:p-3">
+                    <img src="{{ $project->cover_url }}" alt="{{ $project->cover_alt ?: 'Screenshot of '.$project->title }}" width="1600" height="1000" class="w-full rounded-xl" fetchpriority="high">
                 </figure>
             </div>
         @endif
@@ -45,18 +45,18 @@
                 <div class="min-w-0 space-y-14">
                     @if ($project->description)
                         <section class="reveal">
-                            <h2 class="mb-6 text-4xl text-white">Overview</h2>
+                            <h2 class="mb-6 text-3xl font-semibold text-white sm:text-4xl">Overview</h2>
                             <x-rich-text :text="$project->description" />
                         </section>
                     @endif
 
                     @if (! empty($project->key_features))
                         <section class="reveal">
-                            <h2 class="mb-6 text-4xl text-white">Key features</h2>
+                            <h2 class="mb-6 text-3xl font-semibold text-white sm:text-4xl">Key features</h2>
                             <ul class="grid gap-4 sm:grid-cols-2">
                                 @foreach ($project->key_features as $feature)
                                     <li class="card flex items-start gap-4 p-5">
-                                        <span class="flex size-8 shrink-0 items-center justify-center border border-gold/40 text-gold"><i data-lucide="check" class="size-4"></i></span>
+                                        <span class="flex size-8 shrink-0 items-center justify-center rounded-lg border border-gold/40 text-gold"><i data-lucide="check" class="size-4"></i></span>
                                         <span class="text-silver">{{ $feature }}</span>
                                     </li>
                                 @endforeach
@@ -66,7 +66,7 @@
 
                     @if ($project->images->isNotEmpty())
                         <section class="reveal">
-                            <h2 class="mb-6 text-4xl text-white">Screenshots</h2>
+                            <h2 class="mb-6 text-3xl font-semibold text-white sm:text-4xl">Screenshots</h2>
                             <div class="grid gap-4 sm:grid-cols-2" data-gallery>
                                 @foreach ($project->images as $image)
                                     <figure class="group">

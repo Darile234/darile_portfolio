@@ -20,6 +20,7 @@ class AboutController extends Controller
     public const TEXT_FIELDS = [
         'owner_name', 'professional_title', 'hero_headline', 'hero_subheadline', 'hero_intro',
         'about_intro', 'about_background', 'about_interests', 'about_objectives',
+        'about_fact_education', 'about_fact_experience', 'about_fact_goal',
     ];
 
     public function edit(): View
@@ -39,8 +40,11 @@ class AboutController extends Controller
             'about_background' => ['nullable', 'string', 'max:4000'],
             'about_interests' => ['nullable', 'string', 'max:4000'],
             'about_objectives' => ['nullable', 'string', 'max:4000'],
+            'about_fact_education' => ['nullable', 'string', 'max:120'],
+            'about_fact_experience' => ['nullable', 'string', 'max:120'],
+            'about_fact_goal' => ['nullable', 'string', 'max:120'],
             // Portrait: real photograph, reasonably large.
-            'profile_photo' => ['nullable', Uploads::image(15360, 600, 750)],
+            'profile_photo' => ['nullable', Uploads::image(15360, 600, 600)],
             'remove_photo' => ['boolean'],
         ]);
 
@@ -48,8 +52,8 @@ class AboutController extends Controller
 
         if ($request->hasFile('profile_photo')) {
             Media::delete(Setting::get('profile_photo'));
-            // 4:5 portrait, cropped from the top so the face stays in frame.
-            $values['profile_photo'] = $images->store($request->file('profile_photo'), 'profile', 960, 1200, 4 / 5, true, 88)['path'];
+            // Kept uncropped (the hero and About sections frame it with CSS); only downsized and re-encoded.
+            $values['profile_photo'] = $images->store($request->file('profile_photo'), 'profile', 1600, 1600, null, false, 90)['path'];
         } elseif ($request->boolean('remove_photo')) {
             Media::delete(Setting::get('profile_photo'));
             $values['profile_photo'] = null;

@@ -29,7 +29,7 @@ class PublicPagesTest extends TestCase
             ->assertOk()
             ->assertSee('DARILE')
             ->assertSee('Software Engineer')
-            ->assertSee('Building digital solutions.')
+            ->assertSeeText('Building digital solutions.')
             ->assertSee('name="description"', false)
             ->assertSee('og:title', false)
             ->assertSee('application/ld+json', false)
@@ -80,7 +80,8 @@ class PublicPagesTest extends TestCase
         Project::create(['title' => 'Shop', 'category' => 'E-commerce', 'is_published' => true]);
         Project::create(['title' => 'Tool', 'category' => 'Utility', 'is_published' => true]);
 
-        $this->get('/projects?category=Utility')->assertOk()->assertSee('Tool')->assertDontSee('>Shop<', false);
+        // The header dropdown lists every published project, so check the result cards only.
+        $this->get('/projects?category=Utility')->assertOk()->assertSee('focus:outline-none">Tool</a>', false)->assertDontSee('focus:outline-none">Shop</a>', false);
         $this->get('/projects?category=<script>')->assertOk()->assertSee('Shop')->assertSee('Tool');
     }
 
@@ -116,5 +117,49 @@ class PublicPagesTest extends TestCase
             ->assertDownload('Darile-Wilson-CV.pdf');
 
         $this->assertSame(1, $cv->fresh()->download_count);
+    }
+
+    public function test_headline_highlights_are_escaped_and_quick_facts_show_only_when_filled(): void
+    {
+        Setting::put([
+            'hero_headline' => '*Building* <b>safe</b> things.',
+            'about_intro' => 'Hello.',
+            'about_fact_education' => 'HND in Computer Science',
+        ]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('<span class="text-gold">Building</span>', false)
+            ->assertDontSee('<b>safe</b>', false)
+            ->assertSee('HND in Computer Science')
+            ->assertDontSee('Career Goal')
+            ->assertDontSee('data-disclosure=', false); // no extra biography, so no "Learn More" toggle
+    }
+
+    public function test_header_projects_dropdown_lists_only_published_projects(): void
+    {
+        Project::create(['title' => 'Visible One', 'is_published' => true]);
+
+        $this->get('/contact')
+            ->assertOk()
+            ->assertSee('id="nav-projects"', false)
+            ->assertSee('Visible One')
+            ->assertDontSee('Kids Luxury Cars');
+    }
+
+    public function test_social_platform_icons_render_from_synced_logos(): void
+    {
+        SocialLink::create(['platform' => 'telegram', 'url' => 'https://t.me/example', 'is_visible' => true]);
+
+        $this->get('/')->assertOk()->assertSee('https://t.me/example', false)->assertSee('Telegram (opens in a new tab)');
+    }
+
+    public function test_legal_pages_are_public_and_linked_from_every_page(): void
+    {
+        $this->get('/privacy-policy')->assertOk()->assertSee('Privacy')->assertSee('contact form');
+        $this->get('/terms')->assertOk()->assertSee('Terms');
+
+        $this->get('/')->assertSee(route('privacy'), false)->assertSee(route('terms'), false);
+        $this->get('/sitemap.xml')->assertSee(route('privacy'), false)->assertSee(route('terms'), false);
     }
 }

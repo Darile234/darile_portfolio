@@ -10,7 +10,7 @@
             </div>
         @endif
         @if ($project->is_featured)
-            <span class="badge-gold absolute top-4 left-4 bg-ink/80 backdrop-blur"><i data-lucide="star" class="size-3"></i> Featured</span>
+            <span class="absolute top-3 left-3 rounded-full bg-gold px-3 py-1 text-xs font-semibold text-ink">Featured</span>
         @endif
     </a>
 
@@ -22,7 +22,7 @@
             <span class="text-silver/70">{{ $project->status->label() }}</span>
         </div>
 
-        <h3 class="text-3xl text-white transition group-hover:text-gold-pale">
+        <h3 class="text-2xl font-semibold text-white transition group-hover:text-gold-pale">
             <a href="{{ route('projects.show', $project) }}" class="after:absolute after:inset-0 focus:outline-none">{{ $project->title }}</a>
         </h3>
 

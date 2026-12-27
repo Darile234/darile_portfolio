@@ -21,6 +21,9 @@ class SocialLink extends Model
         'facebook' => 'Facebook',
         'instagram' => 'Instagram',
         'youtube' => 'YouTube',
+        'telegram' => 'Telegram',
+        'whatsapp' => 'WhatsApp',
+        'tiktok' => 'TikTok',
         'website' => 'Website',
         'other' => 'Other',
     ];

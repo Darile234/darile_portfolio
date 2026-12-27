@@ -1,43 +1,166 @@
 {
-  "php": "PHP",
-  "laravel": "Laravel",
-  "livewire": "Livewire",
-  "composer": "Composer",
-  "javascript": "JavaScript",
-  "typescript": "TypeScript",
-  "html5": "HTML5",
-  "css": "CSS",
-  "tailwindcss": "Tailwind CSS",
-  "bootstrap": "Bootstrap",
-  "alpinedotjs": "Alpine.js",
-  "react": "React",
-  "vuedotjs": "Vue.js",
-  "inertia": "Inertia",
-  "nodedotjs": "Node.js",
-  "jquery": "jQuery",
-  "vite": "Vite",
-  "npm": "npm",
-  "mysql": "MySQL",
-  "mariadb": "MariaDB",
-  "postgresql": "PostgreSQL",
-  "sqlite": "SQLite",
-  "redis": "Redis",
-  "firebase": "Firebase",
-  "git": "Git",
-  "github": "GitHub",
-  "gitlab": "GitLab",
-  "linux": "Linux",
-  "ubuntu": "Ubuntu",
-  "docker": "Docker",
-  "nginx": "NGINX",
-  "apache": "Apache",
-  "postman": "Postman",
-  "figma": "Figma",
-  "python": "Python",
-  "dart": "Dart",
-  "flutter": "Flutter",
-  "kotlin": "Kotlin",
-  "swift": "Swift",
-  "android": "Android",
-  "wordpress": "WordPress"
+  "php": {
+    "name": "PHP",
+    "color": "#777BB4"
+  },
+  "laravel": {
+    "name": "Laravel",
+    "color": "#FF2D20"
+  },
+  "livewire": {
+    "name": "Livewire",
+    "color": "#4E56A6"
+  },
+  "composer": {
+    "name": "Composer",
+    "color": "#885630"
+  },
+  "javascript": {
+    "name": "JavaScript",
+    "color": "#F7DF1E"
+  },
+  "typescript": {
+    "name": "TypeScript",
+    "color": "#3178C6"
+  },
+  "html5": {
+    "name": "HTML5",
+    "color": "#E34F26"
+  },
+  "css": {
+    "name": "CSS",
+    "color": "#663399"
+  },
+  "tailwindcss": {
+    "name": "Tailwind CSS",
+    "color": "#06B6D4"
+  },
+  "bootstrap": {
+    "name": "Bootstrap",
+    "color": "#7952B3"
+  },
+  "alpinedotjs": {
+    "name": "Alpine.js",
+    "color": "#8BC0D0"
+  },
+  "react": {
+    "name": "React",
+    "color": "#61DAFB"
+  },
+  "vuedotjs": {
+    "name": "Vue.js",
+    "color": "#4FC08D"
+  },
+  "inertia": {
+    "name": "Inertia",
+    "color": "#9553E9"
+  },
+  "nodedotjs": {
+    "name": "Node.js",
+    "color": "#5FA04E"
+  },
+  "jquery": {
+    "name": "jQuery",
+    "color": "#0769AD"
+  },
+  "vite": {
+    "name": "Vite",
+    "color": "#9135FF"
+  },
+  "npm": {
+    "name": "npm",
+    "color": "#CB3837"
+  },
+  "mysql": {
+    "name": "MySQL",
+    "color": "#4479A1"
+  },
+  "mariadb": {
+    "name": "MariaDB",
+    "color": "#FFFFFF"
+  },
+  "postgresql": {
+    "name": "PostgreSQL",
+    "color": "#4169E1"
+  },
+  "sqlite": {
+    "name": "SQLite",
+    "color": "#FFFFFF"
+  },
+  "redis": {
+    "name": "Redis",
+    "color": "#FF4438"
+  },
+  "firebase": {
+    "name": "Firebase",
+    "color": "#DD2C00"
+  },
+  "git": {
+    "name": "Git",
+    "color": "#F03C2E"
+  },
+  "github": {
+    "name": "GitHub",
+    "color": "#FFFFFF"
+  },
+  "gitlab": {
+    "name": "GitLab",
+    "color": "#FC6D26"
+  },
+  "linux": {
+    "name": "Linux",
+    "color": "#FCC624"
+  },
+  "ubuntu": {
+    "name": "Ubuntu",
+    "color": "#E95420"
+  },
+  "docker": {
+    "name": "Docker",
+    "color": "#6172FF"
+  },
+  "nginx": {
+    "name": "NGINX",
+    "color": "#009639"
+  },
+  "apache": {
+    "name": "Apache",
+    "color": "#7C297D"
+  },
+  "postman": {
+    "name": "Postman",
+    "color": "#FF6C37"
+  },
+  "figma": {
+    "name": "Figma",
+    "color": "#F24E1E"
+  },
+  "python": {
+    "name": "Python",
+    "color": "#3776AB"
+  },
+  "dart": {
+    "name": "Dart",
+    "color": "#0175C2"
+  },
+  "flutter": {
+    "name": "Flutter",
+    "color": "#02569B"
+  },
+  "kotlin": {
+    "name": "Kotlin",
+    "color": "#7F52FF"
+  },
+  "swift": {
+    "name": "Swift",
+    "color": "#F05138"
+  },
+  "android": {
+    "name": "Android",
+    "color": "#3DDC84"
+  },
+  "wordpress": {
+    "name": "WordPress",
+    "color": "#21759B"
+  }
 }

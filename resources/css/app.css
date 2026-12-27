@@ -88,11 +88,11 @@
 
 /* Base building blocks (utilities so they can be composed with @apply) */
 @utility btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-none px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.18em] transition-all duration-300 ease-(--ease-elegant) disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold whitespace-nowrap transition-all duration-300 ease-(--ease-elegant) disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 @utility badge {
-    @apply inline-flex items-center gap-1.5 border px-2.5 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.16em];
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium;
 }
 
 @layer components {
@@ -117,7 +117,22 @@
     }
 
     .section-title {
-        @apply font-display text-4xl leading-tight text-white sm:text-5xl lg:text-6xl;
+        @apply font-display text-4xl leading-tight font-semibold text-white sm:text-5xl;
+    }
+
+    /* "My Technical Skills ——" heading: trailing gold line after the title */
+    .section-title-line {
+        @apply inline-flex flex-wrap items-center gap-x-5;
+    }
+
+    .section-title-center::after {
+        content: "";
+        @apply mx-auto mt-4 block h-0.5 w-14 rounded-full bg-gold;
+    }
+
+    .section-title-line::after {
+        content: "";
+        @apply h-0.5 w-14 rounded-full bg-gold;
     }
 
     .text-gold-gradient {
@@ -134,11 +149,11 @@
 
     /* Buttons */
     .btn-gold {
-        @apply btn bg-gold text-ink hover:bg-gold-pale hover:shadow-[0_10px_40px_-10px_rgba(212,175,55,0.55)];
+        @apply btn bg-gradient-to-b from-[#F1C94A] to-gold text-ink shadow-[0_8px_30px_-12px_rgba(212,175,55,0.7)] hover:-translate-y-0.5 hover:from-gold-pale hover:to-[#F1C94A] hover:shadow-[0_14px_40px_-12px_rgba(212,175,55,0.8)];
     }
 
     .btn-outline {
-        @apply btn border border-gold/60 text-gold hover:border-gold hover:bg-gold/10;
+        @apply btn border-2 border-gold text-white hover:-translate-y-0.5 hover:bg-gold/10 hover:text-gold-pale;
     }
 
     .btn-ghost {
@@ -150,12 +165,12 @@
     }
 
     .btn-sm {
-        @apply px-4 py-2 text-xs tracking-[0.14em];
+        @apply px-4 py-2 text-xs;
     }
 
     /* Cards */
     .card {
-        @apply border border-line bg-charcoal/60 transition-all duration-500 ease-(--ease-elegant);
+        @apply rounded-2xl border border-line bg-charcoal/60 transition-all duration-500 ease-(--ease-elegant);
     }
 
     .card-hover {
@@ -169,7 +184,7 @@
 
     .field {
         color-scheme: dark; /* dark native date pickers, selects and scrollbars */
-        @apply block w-full rounded-none border border-line bg-ink-soft px-4 py-3 text-sm text-white placeholder:text-silver/50
+        @apply block w-full rounded-xl border border-line bg-ink-soft px-4 py-3 text-sm text-white placeholder:text-silver/50
                transition-colors duration-200 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold;
     }
 
@@ -199,6 +214,42 @@
     }
 }
 
+/* Decorative diagonal gold light streaks (see site.partials.streaks) */
+@layer components {
+    .streak {
+        @apply pointer-events-none absolute w-[3px] rotate-[32deg] rounded-full;
+        background: linear-gradient(180deg, transparent, var(--color-gold) 35%, #fff3c4 50%, var(--color-gold) 65%, transparent);
+        box-shadow: 0 0 18px 2px rgba(212, 175, 55, 0.55), 0 0 60px 8px rgba(212, 175, 55, 0.2);
+    }
+
+    .streak-soft {
+        @apply pointer-events-none absolute rotate-[32deg] blur-2xl;
+        background: linear-gradient(180deg, transparent, rgba(212, 175, 55, 0.16) 50%, transparent);
+    }
+
+    .glass-band {
+        @apply pointer-events-none absolute rotate-[32deg];
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0));
+    }
+}
+
+/* Hero photograph: edges fade into the page; the room (top part) is dimmed while the face, body and laptop stay clear. */
+@layer components {
+    .hero-photo {
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 88%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 8%, #000 97%, transparent 100%);
+        -webkit-mask-composite: source-in;
+        mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 88%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 8%, #000 97%, transparent 100%);
+        mask-composite: intersect;
+    }
+
+    /* Clear oval over the face and torso; the wall and shelves around it are darkened (lighter near the laptop). */
+    .hero-photo-dim {
+        background:
+            radial-gradient(ellipse 34% 55% at 57% 42%, transparent 70%, rgba(8, 8, 8, 0.3) 100%),
+            linear-gradient(to bottom, rgba(8, 8, 8, 0.1), rgba(8, 8, 8, 0) 60%);
+    }
+}
+
 /* Without JavaScript, reveal elements must still be visible. */
 .no-js .reveal {
     opacity: 1;
@@ -215,8 +266,8 @@
         @apply pt-4 font-display text-white;
     }
 
-    .prose-dw h2 { @apply text-3xl; }
-    .prose-dw h3 { @apply text-2xl; }
+    .prose-dw h2 { @apply text-2xl; }
+    .prose-dw h3 { @apply text-xl; }
 
     .prose-dw strong { @apply font-semibold text-white; }
 
@@ -238,7 +289,7 @@
     .prose-dw ol { @apply list-decimal space-y-2 pl-6 marker:text-gold; }
 
     .prose-dw blockquote {
-        @apply border-l-2 border-gold pl-5 font-display text-2xl italic text-gold-pale;
+        @apply border-l-2 border-gold pl-5 text-xl text-gold-pale;
     }
 
     .prose-dw code {

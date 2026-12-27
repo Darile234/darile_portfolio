@@ -17,5 +17,8 @@ Route::post('contact', [ContactController::class, 'store'])->middleware('throttl
 
 Route::get('cv', [CvController::class, 'download'])->name('cv.download');
 
+Route::view('privacy-policy', 'site.legal.privacy')->name('privacy');
+Route::view('terms', 'site.legal.terms')->name('terms');
+
 Route::get('sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('robots.txt', [SeoController::class, 'robots'])->name('robots');

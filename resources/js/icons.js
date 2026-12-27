@@ -32,6 +32,7 @@ export {
     GraduationCap,
     Award,
     Star,
+    Target,
     Send,
     Check,
     CheckCircle2,
