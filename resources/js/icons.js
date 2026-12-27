@@ -36,6 +36,7 @@ export {
     Star,
     Target,
     Send,
+    Copy,
     Check,
     CheckCircle2,
     AlertCircle,

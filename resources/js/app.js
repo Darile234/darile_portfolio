@@ -1,6 +1,6 @@
 import { createIcons } from 'lucide';
 import * as icons from './icons';
-import { initSidebar, initPasswordToggles, initConfirmations, initFileInputs, initAutoSubmit, initCvPreview } from './admin';
+import { initSidebar, initPasswordToggles, initConfirmations, initFileInputs, initAutoSubmit, initCvPreview, initCopyButtons } from './admin';
 import { initThemeToggle } from './theme';
 import { initHeader, initMobileMenu, initDropdowns, initScrollSpy, initDisclosures, initSubmitOnce, initGallery } from './site';
 
@@ -46,6 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initFileInputs();
     initAutoSubmit();
     initCvPreview();
+    initCopyButtons();
     initHeader();
     initMobileMenu(renderIcons);
     initDropdowns();

@@ -107,6 +107,23 @@ class SiteManagementTest extends AdminTestCase
         $this->assertModelMissing($a);
     }
 
+    public function test_message_reply_links_are_prefilled(): void
+    {
+        $m = ContactMessage::create(['name' => 'Ann', 'email' => 'ann@example.test', 'subject' => 'Job offer', 'message' => "Line one\nLine two"]);
+
+        $this->get("/admin/messages/{$m->id}")
+            ->assertOk()
+            ->assertSee('https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ann%40example.test&amp;su=Re%3A%20Job%20offer&amp;body=Hi%20Ann%2C', false)
+            ->assertSee('target="_blank"', false)
+            ->assertSee('href="mailto:ann@example.test?subject=Re%3A%20Job%20offer&amp;body=Hi%20Ann%2C', false)
+            ->assertSee('%3E%20Line%20one%0A%3E%20Line%20two', false)
+            ->assertSee('data-copy="ann@example.test"', false);
+
+        // A subject that is already a reply is not prefixed twice.
+        $re = ContactMessage::create(['name' => 'Bob', 'email' => 'bob@example.test', 'subject' => 'Re: Hello', 'message' => 'Hi']);
+        $this->get("/admin/messages/{$re->id}")->assertSee('su=Re%3A%20Hello&amp;', false)->assertDontSee('Re%3A%20Re%3A', false);
+    }
+
     public function test_message_content_is_escaped_in_the_dashboard(): void
     {
         $m = ContactMessage::create(['name' => '<img src=x onerror=alert(1)>', 'email' => 'x@example.test', 'subject' => '<script>alert(1)</script>', 'message' => '<b>hi</b>']);

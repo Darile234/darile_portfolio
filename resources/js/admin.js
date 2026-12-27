@@ -99,3 +99,34 @@ export function initCvPreview() {
         });
     });
 }
+
+/**
+ * Copy buttons: <button data-copy="text"> copies the text and briefly shows "Copied".
+ */
+export function initCopyButtons() {
+    document.querySelectorAll('[data-copy]').forEach((button) => {
+        button.addEventListener('click', async () => {
+            const text = button.getAttribute('data-copy');
+            let copied = false;
+            try {
+                await navigator.clipboard.writeText(text);
+                copied = true;
+            } catch {
+                // Older browsers / insecure context: fall back to a temporary text field.
+                const field = Object.assign(document.createElement('textarea'), { value: text });
+                field.setAttribute('readonly', '');
+                field.style.position = 'fixed';
+                field.style.opacity = '0';
+                document.body.append(field);
+                field.select();
+                copied = document.execCommand('copy');
+                field.remove();
+            }
+            const label = button.querySelector('[data-copy-label]');
+            if (label) {
+                label.textContent = copied ? 'Copied' : 'Copy failed';
+                setTimeout(() => (label.textContent = 'Copy'), 2000);
+            }
+        });
+    });
+}
